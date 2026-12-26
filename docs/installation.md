@@ -59,13 +59,8 @@ git remote add origin https://github.com/bomoioi-hub/kemanan_level_1.git
 git push -u origin main
 ```
 
-Periksa keluaran `git status`: folder `.audit/` dan `dist/` tidak boleh ikut. 
+Periksa keluaran `git status`: folder `.audit/` dan `dist/` tidak boleh ikut.
 
-### Uji otomatis di GitHub (opsional)
+### Uji otomatis di GitHub
 
-Salin `docs/github-actions-tests.yml` menjadi `.github/workflows/tests.yml`, lalu push. Tab **Actions** akan menjalankan uji di Windows dan Linux. Bila memakai token akses pribadi, token itu memerlukan izin `workflow`.
-
-```text
-mkdir .github\workflows
-copy docs\github-actions-tests.yml .github\workflows\tests.yml
-```
+`.github/workflows/tests.yml` menjalankan uji di Windows dan Linux pada setiap push dan pull request. Hasilnya ada di tab **Actions**. Bila Anda melakukan push dengan token akses pribadi, perubahan pada berkas itu memerlukan izin `workflow`.
