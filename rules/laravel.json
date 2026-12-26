@@ -1,0 +1,173 @@
+[
+ {
+  "id": "LAR-DEBUG-DEFAULT",
+  "control": "C1-10",
+  "module": "laravel",
+  "level": 1,
+  "title": "Nilai bawaan debug Laravel adalah true",
+  "likelihood": 2,
+  "impact": 4,
+  "confidence": "medium",
+  "pattern": "['\\\"]debug['\\\"]\\s*=>\\s*(true|.*env\\(\\s*['\\\"]APP_DEBUG['\\\"]\\s*,\\s*true)",
+  "cwe": "CWE-1188",
+  "owasp": "A02:2025",
+  "description": "Bila APP_DEBUG tidak terbaca, aplikasi otomatis masuk mode debug.",
+  "effect": "Kebocoran detail teknis saat .env hilang atau salah nama.",
+  "recommendation": "Gunakan env('APP_DEBUG', false).",
+  "fix": "debug-off",
+  "files": [
+   "config/app.php"
+  ],
+  "flags": "i"
+ },
+ {
+  "id": "LAR-SQLI-RAW",
+  "control": "C2-12",
+  "module": "laravel",
+  "level": 2,
+  "title": "Raw query Laravel dengan interpolasi",
+  "likelihood": 2,
+  "impact": 5,
+  "confidence": "medium",
+  "pattern": "(DB::(raw|select|statement|unprepared|update|delete|insert)|->(whereRaw|orWhereRaw|selectRaw|orderByRaw|havingRaw|groupByRaw))\\s*\\(\\s*(\\\"[^\\\"]*\\$\\{?\\w|.*['\\\"]\\s*\\.\\s*\\$)",
+  "cwe": "CWE-89",
+  "owasp": "A05:2025",
+  "description": "Metode raw menerima string berisi variabel, sehingga binding Eloquent tidak berlaku.",
+  "effect": "SQL Injection bila variabel dapat dikendalikan pengguna.",
+  "recommendation": "Gunakan placeholder ? dan array binding.",
+  "fix": "sql-param",
+  "ext": [
+   "php"
+  ],
+  "unless": "\\(int\\)|intval\\(",
+  "flags": "i",
+  "taint": "boost"
+ },
+ {
+  "id": "LAR-BLADE-RAW",
+  "control": "C2-11",
+  "module": "laravel",
+  "level": 2,
+  "title": "Blade mencetak HTML tanpa escaping",
+  "likelihood": 3,
+  "impact": 3,
+  "confidence": "low",
+  "pattern": "\\{!!(?!.*(\\be\\(|csrf_field|method_field|->links\\(|clean\\(|Purif|Js::from|json_encode|nl2br\\(e\\())",
+  "cwe": "CWE-79",
+  "owasp": "A05:2025",
+  "description": "Sintaks {!! !!} mematikan escaping otomatis.",
+  "effect": "Stored XSS bila nilainya berasal dari pengguna.",
+  "recommendation": "Gunakan {{ }} atau sanitasi dengan HTML Purifier.",
+  "fix": "escape-output",
+  "files": [
+   "*.blade.php"
+  ]
+ },
+ {
+  "id": "LAR-MASS-ASSIGN",
+  "control": "C2-10",
+  "module": "laravel",
+  "level": 2,
+  "title": "Mass assignment dari seluruh request",
+  "likelihood": 3,
+  "impact": 4,
+  "confidence": "medium",
+  "pattern": "(::create|::forceCreate|->update|->fill|->forceFill|->insert)\\s*\\(\\s*(\\$request|request\\(\\))->(all|input|post)\\(\\s*\\)",
+  "cwe": "CWE-915",
+  "owasp": "A01:2025",
+  "description": "Semua kolom request diteruskan ke model.",
+  "effect": "Pengguna dapat menyisipkan kolom seperti role atau status persetujuan.",
+  "recommendation": "Gunakan $request->validated() atau only([...]).",
+  "fix": "validated",
+  "ext": [
+   "php"
+  ]
+ },
+ {
+  "id": "LAR-GUARDED-EMPTY",
+  "control": "C2-10",
+  "module": "laravel",
+  "level": 2,
+  "title": "Model tanpa perlindungan mass assignment",
+  "likelihood": 3,
+  "impact": 3,
+  "confidence": "medium",
+  "pattern": "\\$guarded\\s*=\\s*\\[\\s*\\]|Model::unguard\\(",
+  "cwe": "CWE-915",
+  "owasp": "A01:2025",
+  "description": "Semua kolom model dapat diisi massal.",
+  "effect": "Kolom sensitif dapat berubah lewat request.",
+  "recommendation": "Definisikan $fillable secara eksplisit.",
+  "fix": "validated",
+  "ext": [
+   "php"
+  ]
+ },
+ {
+  "id": "CSRF-EXCEPT-ALL",
+  "control": "C2-14",
+  "module": "laravel",
+  "level": 2,
+  "title": "Semua rute dikecualikan dari CSRF",
+  "likelihood": 4,
+  "impact": 4,
+  "confidence": "high",
+  "pattern": "^\\s*['\\\"](/?\\*|/\\*)['\\\"]",
+  "cwe": "CWE-352",
+  "owasp": "A01:2025",
+  "description": "VerifyCsrfToken memuat pola '*'.",
+  "effect": "Seluruh form kehilangan perlindungan CSRF.",
+  "recommendation": "Hapus pola '*' dan daftar hanya rute webhook.",
+  "fix": "csrf",
+  "files": [
+   "*VerifyCsrfToken.php"
+  ]
+ },
+ {
+  "id": "LAR-APPKEY-EMPTY",
+  "control": "C2-23",
+  "module": "laravel",
+  "level": 2,
+  "title": "APP_KEY kosong",
+  "likelihood": 3,
+  "impact": 4,
+  "confidence": "medium",
+  "pattern": "^\\s*APP_KEY\\s*=\\s*$",
+  "cwe": "CWE-321",
+  "owasp": "A04:2025",
+  "description": "Kunci enkripsi aplikasi belum dibuat.",
+  "effect": "Enkripsi dan penandatanganan cookie tidak berfungsi.",
+  "recommendation": "Jalankan php artisan key:generate.",
+  "fix": "env-secret",
+  "files": [
+   ".env",
+   ".env.*"
+  ],
+  "skip_files": [
+   "*.example",
+   "*.sample"
+  ]
+ },
+ {
+  "id": "LAR-APPKEY-SHARED",
+  "control": "C2-23",
+  "module": "laravel",
+  "level": 2,
+  "title": "APP_KEY nyata ada di berkas contoh",
+  "likelihood": 3,
+  "impact": 4,
+  "confidence": "high",
+  "pattern": "^\\s*APP_KEY\\s*=\\s*base64:\\S{20,}",
+  "cwe": "CWE-321",
+  "owasp": "A04:2025",
+  "description": "Berkas contoh yang ikut ke Git memuat kunci enkripsi.",
+  "effect": "Pemegang kunci dapat memalsukan cookie dan membuka data terenkripsi.",
+  "recommendation": "Kosongkan APP_KEY di berkas contoh dan buat kunci baru.",
+  "fix": "env-secret",
+  "files": [
+   ".env.example",
+   "*.env.example",
+   ".env.sample"
+  ]
+ }
+]

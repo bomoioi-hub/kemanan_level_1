@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Dasbor Audit Keamanan</title>
+<style>
+:root{--bg:#f3f5f7;--card:#fff;--ink:#1b2530;--mut:#566473;--line:#d6dde4;--l1:#7f95a8;--l2:#3f83b5;--l3:#c28a12;--l4:#c9571c;--l5:#a3202c}
+@media(prefers-color-scheme:dark){:root{--bg:#12181e;--card:#1b232b;--ink:#e6ebf0;--mut:#9fb0c0;--line:#33404c;--l1:#8fa5b8;--l2:#5aa0d6;--l3:#dca937;--l4:#e8783c;--l5:#e2606c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:28px 20px 48px}h1{font-size:24px;margin:0}h2{font-size:16px;margin:0 0 14px}
+.sub{color:var(--mut);margin:4px 0 22px;overflow-wrap:anywhere}.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;margin-bottom:16px}
+.two{display:grid;grid-template-columns:3fr 2fr;gap:16px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+.bar{display:grid;grid-template-columns:110px 1fr 36px;gap:10px;align-items:center;margin:9px 0}.track{height:16px;background:var(--bg);border-radius:3px}.fill{height:100%;border-radius:3px}.bar b{text-align:right;font-variant-numeric:tabular-nums}
+dl{display:grid;grid-template-columns:1fr auto;gap:7px 14px;margin:0}dt{color:var(--mut)}dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}td.file{overflow-wrap:anywhere;min-width:180px}th{color:var(--mut);font-weight:600}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}.nw{white-space:nowrap}
+select,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:6px 8px;max-width:100%}.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.top h2{margin:0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script id="asas-data" type="application/json">{"application": "contoh-absensi", "framework": "Laravel, MySQL/MariaDB, GPS, Kamera, Absensi, Biometrik, REST API", "date": "2026-12-27T02:19:57+07:00", "command": "AUDIT SECURITY", "mode": "eco", "kind": "penuh", "scanned": 8, "total_files": 8, "modules": ["level-1", "level-2", "authentication", "authorization", "api", "database", "gps", "camera", "attendance", "privacy", "laravel", "server"], "counts": {"Very Low": 5, "Low": 4, "Medium": 17, "High": 5, "Critical": 1}, "open": 32, "verified": 0, "fixed": 0, "dismissed": 0, "not_tested": 59, "needs_review": 25, "coverage": 15, "state": "Partial", "outside": {"total": 0, "tinggi_kritis": 0}, "findings": [{"id": "DB-002", "title": "SQL Injection: input pengguna langsung di query", "file": "public/login.php", "line": 3, "risk": "Kritis", "level": 5, "score": 25, "priority": "P0", "status": "FAIL", "recommendation": "Gunakan prepared statement dengan parameter terikat."}, {"id": "AUTH-004", "title": "Kata sandi di-hash dengan fungsi cepat (MD5/SHA)", "file": "public/login.php", "line": 5, "risk": "Tinggi", "level": 4, "score": 16, "priority": "P1", "status": "FAIL", "recommendation": "Gunakan password_hash() atau Hash::make()."}, {"id": "GPS-002", "title": "Tidak ditemukan validasi area di sisi server", "file": "(proyek)", "line": 0, "risk": "Tinggi", "level": 4, "score": 16, "priority": "P1", "status": "NEEDS REVIEW", "recommendation": "Tambahkan pemeriksaan point-in-polygon di server."}, {"id": "GPS-005", "title": "Status di dalam area dipercaya dari klien", "file": "app/Http/Controllers/AbsensiController.php", "line": 19, "risk": "Tinggi", "level": 4, "score": 16, "priority": "P1", "status": "WARNING", "recommendation": "Hitung ulang polygon atau jarak di server dari koordinat mentah."}, {"id": "SEC-008", "title": "XSS: input pengguna dicetak tanpa escaping", "file": "public/login.php", "line": 6, "risk": "Tinggi", "level": 4, "score": 16, "priority": "P1", "status": "FAIL", "recommendation": "Bungkus dengan htmlspecialchars($v, ENT_QUOTES, 'UTF-8')."}, {"id": "ATT-003", "title": "Identitas pegawai diambil dari permintaan", "file": "app/Http/Controllers/AbsensiController.php", "line": 25, "risk": "Tinggi", "level": 4, "score": 15, "priority": "P1", "status": "WARNING", "recommendation": "Ambil ID dari sesi atau token, misalnya auth()->id()."}, {"id": "API-001", "title": "Rute tulis API tanpa middleware autentikasi", "file": "routes/api.php", "line": 6, "risk": "Sedang", "level": 3, "score": 12, "priority": "P2", "status": "NEEDS REVIEW", "recommendation": "Kelompokkan rute dengan middleware auth:sanctum atau setara."}, {"id": "ATT-004", "title": "Waktu absensi diambil dari klien", "file": "app/Http/Controllers/AbsensiController.php", "line": 26, "risk": "Sedang", "level": 3, "score": 12, "priority": "P2", "status": "WARNING", "recommendation": "Gunakan waktu server; waktu klien hanya sebagai pembanding."}, {"id": "ATT-005", "title": "Aksi persetujuan tanpa pemeriksaan atasan", "file": "app/Http/Controllers/AbsensiController.php", "line": 33, "risk": "Sedang", "level": 3, "score": 12, "priority": "P2", "status": "NEEDS REVIEW", "recommendation": "Periksa hubungan atasan-bawahan lewat Policy."}, {"id": "AUTH-001", "title": "Data diambil dari ID tanpa pemeriksaan kepemilikan", "file": "app/Http/Controllers/AbsensiController.php", "line": 35, "risk": "Sedang", "level": 3, "score": 12, "priority": "P2", "status": "NEEDS REVIEW", "recommendation": "Gunakan Policy ($this->authorize) atau batasi query pada relasi pengguna."}, {"id": "AUTH-002", "title": "Data diambil dari ID tanpa pemeriksaan kepemilikan", "file": "app/Http/Controllers/RekamanController.php", "line": 10, "risk": "Sedang", "level": 3, "score": 12, "priority": "P2", "status": "NEEDS REVIEW", "recommendation": "Gunakan Policy ($this->authorize) atau batasi query pada relasi pengguna."}, {"id": "AUTH-003", "title": "ID dari URL dipakai tanpa pemeriksaan sesi", "file": "public/login.php", "line": 3, "risk": "Sedang", "level": 3, "score": 12, "priority": "P2", "status": "NEEDS REVIEW", "recommendation": "Periksa sesi dan cocokkan pemilik data pada query."}, {"id": "CAM-003", "title": "Rekaman disimpan di penyimpanan publik", "file": "app/Http/Controllers/AbsensiController.php", "line": 23, "risk": "Sedang", "level": 3, "score": 12, "priority": "P2", "status": "WARNING", "recommendation": "Simpan di disk privat dan sajikan lewat rute berotorisasi."}, {"id": "CAM-004", "title": "Foto atau video dapat dipilih dari galeri", "file": "resources/views/absen.blade.php", "line": 2, "risk": "Sedang", "level": 3, "score": 12, "priority": "P2", "status": "NEEDS REVIEW", "recommendation": "Gunakan getUserMedia dengan challenge sekali pakai dari server."}, {"id": "DB-001", "title": "Koneksi basis data memakai root tanpa kata sandi", "file": "public/login.php", "line": 2, "risk": "Sedang", "level": 3, "score": 12, "priority": "P2", "status": "WARNING", "recommendation": "Buat akun basis data khusus dengan hak minimum."}, {"id": "PRIV-003", "title": "Kolom biometrik kemungkinan tanpa enkripsi", "file": "database/migrations/2026_01_01_000000_create_absensi_table.php", "line": 15, "risk": "Sedang", "level": 3, "score": 12, "priority": "P2", "status": "NEEDS REVIEW", "recommendation": "Gunakan cast encrypted atau enkripsi tingkat aplikasi."}, {"id": "SEC-006", "title": "Nama berkas asli dipakai saat unggah", "file": "app/Http/Controllers/AbsensiController.php", "line": 23, "risk": "Sedang", "level": 3, "score": 12, "priority": "P2", "status": "WARNING", "recommendation": "Buat nama acak di server dan turunkan ekstensi dari MIME hasil pemeriksaan."}, {"id": "ATT-001", "title": "Tidak ditemukan audit trail perubahan absensi", "file": "(proyek)", "line": 0, "risk": "Sedang", "level": 3, "score": 9, "priority": "P2", "status": "NEEDS REVIEW", "recommendation": "Catat pelaku, waktu, nilai lama, dan nilai baru pada setiap perubahan."}, {"id": "ATT-002", "title": "Tidak ditemukan pencegahan absensi ganda", "file": "(proyek)", "line": 0, "risk": "Sedang", "level": 3, "score": 9, "priority": "P2", "status": "NEEDS REVIEW", "recommendation": "Tambahkan unique index (pegawai, tanggal, jenis) pada basis data."}, {"id": "CAM-001", "title": "Tidak ditemukan pengelolaan masa retensi rekaman", "file": "(proyek)", "line": 0, "risk": "Sedang", "level": 3, "score": 9, "priority": "P2", "status": "NEEDS REVIEW", "recommendation": "Tetapkan masa simpan dan jadwalkan penghapusan otomatis."}, {"id": "CAM-002", "title": "Validasi berkas kamera tidak membatasi jenis", "file": "app/Http/Controllers/AbsensiController.php", "line": 16, "risk": "Sedang", "level": 3, "score": 9, "priority": "P2", "status": "WARNING", "recommendation": "Tambahkan mimetypes dan max pada aturan validasi."}, {"id": "GPS-001", "title": "Akurasi GPS tidak diperiksa di server", "file": "(proyek)", "line": 0, "risk": "Sedang", "level": 3, "score": 9, "priority": "P2", "status": "NEEDS REVIEW", "recommendation": "Simpan accuracy, tolak atau tandai bila melewati ambang."}, {"id": "PRIV-002", "title": "Data sensitif ditulis ke log", "file": "app/Http/Controllers/AbsensiController.php", "line": 18, "risk": "Sedang", "level": 3, "score": 9, "priority": "P2", "status": "WARNING", "recommendation": "Catat pengenal internal saja, bukan nilainya."}, {"id": "GPS-003", "title": "Validasi koordinat tanpa batas rentang", "file": "app/Http/Controllers/AbsensiController.php", "line": 14, "risk": "Rendah", "level": 2, "score": 6, "priority": "P3", "status": "FAIL", "recommendation": "Tambahkan between:-90,90 dan between:-180,180."}, {"id": "GPS-004", "title": "Validasi koordinat tanpa batas rentang", "file": "app/Http/Controllers/AbsensiController.php", "line": 15, "risk": "Rendah", "level": 2, "score": 6, "priority": "P3", "status": "FAIL", "recommendation": "Tambahkan between:-90,90 dan between:-180,180."}, {"id": "PRIV-001", "title": "Tidak ditemukan persetujuan atau kebijakan privasi", "file": "(proyek)", "line": 0, "risk": "Rendah", "level": 2, "score": 6, "priority": "P3", "status": "NEEDS REVIEW", "recommendation": "Sediakan kebijakan privasi dan catat persetujuan beserta versinya."}, {"id": "SEC-007", "title": "Lock file dependency tidak ada", "file": "composer.json", "line": 0, "risk": "Rendah", "level": 2, "score": 6, "priority": "P3", "status": "WARNING", "recommendation": "Commit lock file, lalu jalankan composer audit atau npm audit."}, {"id": "SEC-001", "title": "Header Content-Security-Policy tidak ditemukan di kode", "file": "(proyek)", "line": 0, "risk": "Sangat Rendah", "level": 1, "score": 4, "priority": "P4", "status": "NEEDS REVIEW", "recommendation": "Tetapkan Content-Security-Policy pada middleware atau server web."}, {"id": "SEC-002", "title": "Header X-Frame-Options / frame-ancestors tidak ditemukan di kode", "file": "(proyek)", "line": 0, "risk": "Sangat Rendah", "level": 1, "score": 4, "priority": "P4", "status": "NEEDS REVIEW", "recommendation": "Tetapkan X-Frame-Options / frame-ancestors pada middleware atau server web."}, {"id": "SEC-003", "title": "Header Permissions-Policy tidak ditemukan di kode", "file": "(proyek)", "line": 0, "risk": "Sangat Rendah", "level": 1, "score": 4, "priority": "P4", "status": "NEEDS REVIEW", "recommendation": "Tetapkan Permissions-Policy pada middleware atau server web."}, {"id": "SEC-005", "title": "Header X-Content-Type-Options tidak ditemukan di kode", "file": "(proyek)", "line": 0, "risk": "Sangat Rendah", "level": 1, "score": 4, "priority": "P4", "status": "NEEDS REVIEW", "recommendation": "Tetapkan X-Content-Type-Options pada middleware atau server web."}, {"id": "SEC-004", "title": "Header Referrer-Policy tidak ditemukan di kode", "file": "(proyek)", "line": 0, "risk": "Sangat Rendah", "level": 1, "score": 2, "priority": "P4", "status": "NEEDS REVIEW", "recommendation": "Tetapkan Referrer-Policy pada middleware atau server web."}], "history": [{"date": "2026-12-27T02:19:57+07:00", "command": "AUDIT SECURITY", "counts": {"Very Low": 5, "Low": 4, "Medium": 17, "High": 5, "Critical": 1}, "stats": {"baru": 32, "diperbaiki": 0, "muncul_kembali": 0}}]}</script>
+<script>
+(function () {
+  'use strict';
+  var app = document.getElementById('app');
+  var LV = [[5, 'Kritis', 'Critical'], [4, 'Tinggi', 'High'], [3, 'Sedang', 'Medium'], [2, 'Rendah', 'Low'], [1, 'Sangat Rendah', 'Very Low']];
+  // Semua nilai dari data ditulis sebagai teks, bukan HTML.
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { if (k === 'style') n.style.cssText = attrs[k]; else n.setAttribute(k, attrs[k]); });
+    [].concat(kids === undefined ? [] : kids).forEach(function (c) { n.append(c instanceof Node ? c : String(c)); });
+    return n;
+  }
+  function breakable(path) {
+    var out = [];
+    path.split(/(?<=[/_])/).forEach(function (part) { out.push(part, el('wbr')); });
+    return out;
+  }
+  function table(head, rows) {
+    return el('div', { 'class': 'scroll' }, el('table', {}, [el('thead', {}, el('tr', {}, head.map(function (h) { return el('th', { scope: 'col' }, h); }))), el('tbody', {}, rows)]));
+  }
+  function empty(msg) {
+    var pick = el('input', { type: 'file', accept: '.json', 'aria-label': 'Pilih dashboard.json' });
+    pick.addEventListener('change', function () {
+      var r = new FileReader();
+      r.onload = function () { try { render(JSON.parse(r.result)); } catch (e) { empty('Berkas bukan dashboard.json yang valid.'); } };
+      if (pick.files[0]) r.readAsText(pick.files[0]);
+    });
+    app.replaceChildren(el('h1', {}, 'Dasbor Audit Keamanan'), el('p', { 'class': 'sub' }, msg), el('div', { 'class': 'card' }, pick));
+  }
+  function render(d) {
+    var max = Math.max.apply(null, [1].concat(LV.map(function (l) { return d.counts[l[2]]; })));
+    var bars = LV.map(function (l) {
+      var v = d.counts[l[2]];
+      return el('div', { 'class': 'bar' }, [el('span', {}, l[1]), el('div', { 'class': 'track' }, el('div', { 'class': 'fill', style: 'width:' + (100 * v / max) + '%;background:var(--l' + l[0] + ')' })), el('b', {}, v)]);
+    });
+    var facts = [['Berkas dibaca', d.scanned + ' dari ' + d.total_files], ['Modul aktif', d.modules.length], ['Temuan terbuka', d.open], ['Terverifikasi', d.verified], ['Diperbaiki', d.fixed],
+      ['Kontrol belum diuji', d.not_tested], ['Kontrol perlu tinjauan', d.needs_review], ['Cakupan kontrol', d.coverage + '%'], ['Status audit', d.state]];
+    var dl = el('dl', {}, []);
+    facts.forEach(function (f) { dl.append(el('dt', {}, f[0]), el('dd', {}, f[1])); });
+    var body = el('div', {}, []), sel = el('select', { 'aria-label': 'Saring tingkat risiko' }, [el('option', { value: '' }, 'Semua tingkat')].concat(LV.map(function (l) { return el('option', { value: l[0] }, l[1]); })));
+    function list() {
+      var rows = d.findings.filter(function (f) { return !sel.value || String(f.level) === sel.value; });
+      body.replaceChildren(rows.length ? table(['Prioritas', 'ID', 'Risiko', 'Masalah', 'Lokasi', 'Status'], rows.map(function (f) {
+        return el('tr', {}, [el('td', {}, f.priority), el('td', { 'class': 'nw' }, f.id), el('td', { 'class': 'nw' }, [el('span', { 'class': 'dot', style: 'background:var(--l' + f.level + ')' }), f.risk + ' (' + f.score + ')']),
+          el('td', {}, f.title), el('td', { 'class': 'file' }, breakable(f.file + (f.line ? ':' + f.line : ''))), el('td', { 'class': 'nw' }, f.status)]);
+      })) : el('p', {}, 'Tidak ada temuan pada tingkat ini.'));
+    }
+    sel.addEventListener('change', list); list();
+    var hist = (d.history || []).slice().reverse().map(function (h) {
+      return el('tr', {}, [el('td', { 'class': 'nw' }, h.date.slice(0, 16).replace('T', ' ')), el('td', {}, h.command)].concat(LV.map(function (l) { return el('td', {}, h.counts[l[2]]); }), [el('td', {}, h.stats.diperbaiki)]));
+    });
+    app.replaceChildren(el('h1', {}, d.application), el('p', { 'class': 'sub' }, d.framework + '. ' + d.command + ' pada ' + d.date.slice(0, 16).replace('T', ' ') + '.'),
+      el('div', { 'class': 'two' }, [el('section', { 'class': 'card' }, [el('h2', {}, 'Distribusi risiko')].concat(bars)), el('section', { 'class': 'card' }, [el('h2', {}, 'Cakupan'), dl])]),
+      el('section', { 'class': 'card' }, [el('div', { 'class': 'top' }, [el('h2', {}, 'Prioritas perbaikan'), sel]), body]),
+      el('section', { 'class': 'card' }, [el('h2', {}, 'Riwayat audit'), table(['Waktu', 'Perintah'].concat(LV.map(function (l) { return l[1]; }), ['Selesai']), hist)]));
+    document.title = 'Dasbor Audit - ' + d.application;
+  }
+  var data = null;
+  try { data = JSON.parse(document.getElementById('asas-data').textContent); } catch (e) { data = null; }
+  if (data) render(data); else empty('Belum ada data. Pilih .audit/reports/dashboard.json, atau jalankan SECURITY REPORT --format dashboard.');
+})();
+</script>
+</body>
+</html>

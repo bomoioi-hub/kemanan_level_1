@@ -1,0 +1,47 @@
+[
+ {
+  "id": "LAR-IDOR",
+  "control": "C2-33",
+  "module": "authorization",
+  "level": 2,
+  "title": "Data diambil dari ID tanpa pemeriksaan kepemilikan",
+  "likelihood": 3,
+  "impact": 4,
+  "confidence": "low",
+  "pattern": "::find(OrFail)?\\s*\\(\\s*(\\$request->|request\\(|\\$id\\b)",
+  "cwe": "CWE-639",
+  "owasp": "A01:2025",
+  "description": "Objek dicari dari ID permintaan dan berkas ini tidak memuat pemeriksaan otorisasi.",
+  "effect": "Pengguna dapat membuka atau mengubah data milik orang lain (IDOR/BOLA).",
+  "recommendation": "Gunakan Policy ($this->authorize) atau batasi query pada relasi pengguna.",
+  "fix": "authorize",
+  "files": [
+   "*Controller.php",
+   "*Controllers/*.php"
+  ],
+  "unless_file": "authorize|Gate::|->can\\(|->cannot\\(|abort_(if|unless)|hasRole|Auth::user\\(\\)->\\w+\\(\\)|->user\\(\\)->\\w+\\(\\)->"
+ },
+ {
+  "id": "PHP-IDOR",
+  "control": "C2-33",
+  "module": "authorization",
+  "level": 2,
+  "title": "ID dari URL dipakai tanpa pemeriksaan sesi",
+  "likelihood": 3,
+  "impact": 4,
+  "confidence": "low",
+  "pattern": "\\$_(GET|POST|REQUEST)\\[['\\\"](id|user_?id|pegawai_?id|nip|id_\\w+)['\\\"]\\]",
+  "cwe": "CWE-639",
+  "owasp": "A01:2025",
+  "description": "Berkas menerima ID dari klien tetapi tidak membaca sesi pengguna.",
+  "effect": "Data milik pengguna lain dapat diakses dengan mengganti ID.",
+  "recommendation": "Periksa sesi dan cocokkan pemilik data pada query.",
+  "fix": "authorize",
+  "ext": [
+   "php"
+  ],
+  "unless_file": "\\$_SESSION|session\\(|Auth::|require_login|cek_login|check_?auth|is_logged",
+  "flags": "i",
+  "once": true
+ }
+]

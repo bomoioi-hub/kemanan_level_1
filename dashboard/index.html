@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Dasbor Audit Keamanan</title>
+<style>
+:root{--bg:#f3f5f7;--card:#fff;--ink:#1b2530;--mut:#566473;--line:#d6dde4;--l1:#7f95a8;--l2:#3f83b5;--l3:#c28a12;--l4:#c9571c;--l5:#a3202c}
+@media(prefers-color-scheme:dark){:root{--bg:#12181e;--card:#1b232b;--ink:#e6ebf0;--mut:#9fb0c0;--line:#33404c;--l1:#8fa5b8;--l2:#5aa0d6;--l3:#dca937;--l4:#e8783c;--l5:#e2606c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:28px 20px 48px}h1{font-size:24px;margin:0}h2{font-size:16px;margin:0 0 14px}
+.sub{color:var(--mut);margin:4px 0 22px;overflow-wrap:anywhere}.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px;margin-bottom:16px}
+.two{display:grid;grid-template-columns:3fr 2fr;gap:16px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+.bar{display:grid;grid-template-columns:110px 1fr 36px;gap:10px;align-items:center;margin:9px 0}.track{height:16px;background:var(--bg);border-radius:3px}.fill{height:100%;border-radius:3px}.bar b{text-align:right;font-variant-numeric:tabular-nums}
+dl{display:grid;grid-template-columns:1fr auto;gap:7px 14px;margin:0}dt{color:var(--mut)}dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}td.file{overflow-wrap:anywhere;min-width:180px}th{color:var(--mut);font-weight:600}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}.nw{white-space:nowrap}
+select,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:6px 8px;max-width:100%}.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.top h2{margin:0}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script id="asas-data" type="application/json">null</script>
+<script>
+(function () {
+  'use strict';
+  var app = document.getElementById('app');
+  var LV = [[5, 'Kritis', 'Critical'], [4, 'Tinggi', 'High'], [3, 'Sedang', 'Medium'], [2, 'Rendah', 'Low'], [1, 'Sangat Rendah', 'Very Low']];
+  // Semua nilai dari data ditulis sebagai teks, bukan HTML.
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { if (k === 'style') n.style.cssText = attrs[k]; else n.setAttribute(k, attrs[k]); });
+    [].concat(kids === undefined ? [] : kids).forEach(function (c) { n.append(c instanceof Node ? c : String(c)); });
+    return n;
+  }
+  function breakable(path) {
+    var out = [];
+    path.split(/(?<=[/_])/).forEach(function (part) { out.push(part, el('wbr')); });
+    return out;
+  }
+  function table(head, rows) {
+    return el('div', { 'class': 'scroll' }, el('table', {}, [el('thead', {}, el('tr', {}, head.map(function (h) { return el('th', { scope: 'col' }, h); }))), el('tbody', {}, rows)]));
+  }
+  function empty(msg) {
+    var pick = el('input', { type: 'file', accept: '.json', 'aria-label': 'Pilih dashboard.json' });
+    pick.addEventListener('change', function () {
+      var r = new FileReader();
+      r.onload = function () { try { render(JSON.parse(r.result)); } catch (e) { empty('Berkas bukan dashboard.json yang valid.'); } };
+      if (pick.files[0]) r.readAsText(pick.files[0]);
+    });
+    app.replaceChildren(el('h1', {}, 'Dasbor Audit Keamanan'), el('p', { 'class': 'sub' }, msg), el('div', { 'class': 'card' }, pick));
+  }
+  function render(d) {
+    var max = Math.max.apply(null, [1].concat(LV.map(function (l) { return d.counts[l[2]]; })));
+    var bars = LV.map(function (l) {
+      var v = d.counts[l[2]];
+      return el('div', { 'class': 'bar' }, [el('span', {}, l[1]), el('div', { 'class': 'track' }, el('div', { 'class': 'fill', style: 'width:' + (100 * v / max) + '%;background:var(--l' + l[0] + ')' })), el('b', {}, v)]);
+    });
+    var facts = [['Berkas dibaca', d.scanned + ' dari ' + d.total_files], ['Modul aktif', d.modules.length], ['Temuan terbuka', d.open], ['Terverifikasi', d.verified], ['Diperbaiki', d.fixed],
+      ['Kontrol belum diuji', d.not_tested], ['Kontrol perlu tinjauan', d.needs_review], ['Cakupan kontrol', d.coverage + '%'], ['Status audit', d.state]];
+    var dl = el('dl', {}, []);
+    facts.forEach(function (f) { dl.append(el('dt', {}, f[0]), el('dd', {}, f[1])); });
+    var body = el('div', {}, []), sel = el('select', { 'aria-label': 'Saring tingkat risiko' }, [el('option', { value: '' }, 'Semua tingkat')].concat(LV.map(function (l) { return el('option', { value: l[0] }, l[1]); })));
+    function list() {
+      var rows = d.findings.filter(function (f) { return !sel.value || String(f.level) === sel.value; });
+      body.replaceChildren(rows.length ? table(['Prioritas', 'ID', 'Risiko', 'Masalah', 'Lokasi', 'Status'], rows.map(function (f) {
+        return el('tr', {}, [el('td', {}, f.priority), el('td', { 'class': 'nw' }, f.id), el('td', { 'class': 'nw' }, [el('span', { 'class': 'dot', style: 'background:var(--l' + f.level + ')' }), f.risk + ' (' + f.score + ')']),
+          el('td', {}, f.title), el('td', { 'class': 'file' }, breakable(f.file + (f.line ? ':' + f.line : ''))), el('td', { 'class': 'nw' }, f.status)]);
+      })) : el('p', {}, 'Tidak ada temuan pada tingkat ini.'));
+    }
+    sel.addEventListener('change', list); list();
+    var hist = (d.history || []).slice().reverse().map(function (h) {
+      return el('tr', {}, [el('td', { 'class': 'nw' }, h.date.slice(0, 16).replace('T', ' ')), el('td', {}, h.command)].concat(LV.map(function (l) { return el('td', {}, h.counts[l[2]]); }), [el('td', {}, h.stats.diperbaiki)]));
+    });
+    app.replaceChildren(el('h1', {}, d.application), el('p', { 'class': 'sub' }, d.framework + '. ' + d.command + ' pada ' + d.date.slice(0, 16).replace('T', ' ') + '.'),
+      el('div', { 'class': 'two' }, [el('section', { 'class': 'card' }, [el('h2', {}, 'Distribusi risiko')].concat(bars)), el('section', { 'class': 'card' }, [el('h2', {}, 'Cakupan'), dl])]),
+      el('section', { 'class': 'card' }, [el('div', { 'class': 'top' }, [el('h2', {}, 'Prioritas perbaikan'), sel]), body]),
+      el('section', { 'class': 'card' }, [el('h2', {}, 'Riwayat audit'), table(['Waktu', 'Perintah'].concat(LV.map(function (l) { return l[1]; }), ['Selesai']), hist)]));
+    document.title = 'Dasbor Audit - ' + d.application;
+  }
+  var data = null;
+  try { data = JSON.parse(document.getElementById('asas-data').textContent); } catch (e) { data = null; }
+  if (data) render(data); else empty('Belum ada data. Pilih .audit/reports/dashboard.json, atau jalankan SECURITY REPORT --format dashboard.');
+})();
+</script>
+</body>
+</html>

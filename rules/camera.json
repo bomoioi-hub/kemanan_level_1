@@ -1,0 +1,119 @@
+[
+ {
+  "id": "CAM-FILE-INPUT",
+  "control": "C-CAM-01",
+  "module": "camera",
+  "level": 2,
+  "title": "Foto atau video dapat dipilih dari galeri",
+  "likelihood": 3,
+  "impact": 4,
+  "confidence": "low",
+  "pattern": "<input\\b(?=[^>]*type=[\\\"']file[\\\"'])(?=[^>]*(capture|accept=[\\\"'](image|video)))",
+  "cwe": "CWE-345",
+  "owasp": "A06:2025",
+  "description": "Input berkas tidak menjamin rekaman berasal dari kamera langsung.",
+  "effect": "Foto lama atau milik orang lain dapat dipakai untuk absensi.",
+  "recommendation": "Gunakan getUserMedia dengan challenge sekali pakai dari server.",
+  "fix": "cam-live",
+  "ext": [
+   "php",
+   "html",
+   "vue",
+   "jsx",
+   "tsx"
+  ],
+  "tech": [
+   "camera",
+   "attendance"
+  ]
+ },
+ {
+  "id": "CAM-BASE64",
+  "control": "C-CAM-07",
+  "module": "camera",
+  "level": 2,
+  "title": "Gambar base64 disimpan tanpa verifikasi isi",
+  "likelihood": 3,
+  "impact": 4,
+  "confidence": "medium",
+  "pattern": "(?<![\\w>:])base64_decode\\s*\\(",
+  "cwe": "CWE-434",
+  "owasp": "A06:2025",
+  "description": "Data kamera didekode tanpa pemeriksaan bahwa isinya benar gambar atau video.",
+  "effect": "Berkas berbahaya tersimpan di server.",
+  "recommendation": "Verifikasi dengan getimagesizefromstring atau finfo, batasi ukuran.",
+  "fix": "upload-safe",
+  "ext": [
+   "php"
+  ],
+  "if_file": "foto|photo|image|video|wajah|face|selfie",
+  "unless_file": "getimagesizefromstring|finfo|mime_content_type",
+  "flags": "i",
+  "once": true
+ },
+ {
+  "id": "CAM-PUBLIC-STORE",
+  "control": "C-CAM-05",
+  "module": "camera",
+  "level": 2,
+  "title": "Rekaman disimpan di penyimpanan publik",
+  "likelihood": 3,
+  "impact": 4,
+  "confidence": "medium",
+  "pattern": "->store(As|Publicly|PubliclyAs)?\\s*\\(.*['\\\"]public['\\\"]|Storage::disk\\(\\s*['\\\"]public['\\\"]\\s*\\)->(put|putFile\\w*)|public_path\\(|move_uploaded_file\\s*\\(.*(upload|public)",
+  "cwe": "CWE-552",
+  "owasp": "A01:2025",
+  "description": "Berkas foto atau video diletakkan di lokasi yang dapat dibuka lewat URL.",
+  "effect": "Wajah dan rekaman pegawai dapat dilihat tanpa login.",
+  "recommendation": "Simpan di disk privat dan sajikan lewat rute berotorisasi.",
+  "fix": "private-store",
+  "ext": [
+   "php"
+  ],
+  "if_file": "video|foto|photo|wajah|selfie|rekaman|kamera|camera",
+  "flags": "i"
+ },
+ {
+  "id": "CAM-VALIDATION",
+  "control": "C-CAM-07",
+  "module": "camera",
+  "level": 2,
+  "title": "Validasi berkas kamera tidak membatasi jenis",
+  "likelihood": 3,
+  "impact": 3,
+  "confidence": "medium",
+  "pattern": "['\\\"](video|foto|photo|rekaman|selfie)\\w*['\\\"]\\s*=>\\s*.*\\b(required|file)\\b",
+  "cwe": "CWE-434",
+  "owasp": "A06:2025",
+  "description": "Aturan validasi tidak memuat mimes atau mimetypes.",
+  "effect": "Jenis berkas sembarang diterima.",
+  "recommendation": "Tambahkan mimetypes dan max pada aturan validasi.",
+  "fix": "upload-safe",
+  "ext": [
+   "php"
+  ],
+  "unless": "mimes|mimetypes|\\bimage\\b",
+  "flags": "i"
+ },
+ {
+  "id": "CAM-NO-RETENTION",
+  "control": "C-CAM-08",
+  "module": "camera",
+  "level": 2,
+  "title": "Tidak ditemukan pengelolaan masa retensi rekaman",
+  "likelihood": 3,
+  "impact": 3,
+  "confidence": "low",
+  "cwe": "CWE-459",
+  "owasp": "A06:2025",
+  "description": "Tidak ada penjadwalan hapus atau pembersihan rekaman.",
+  "effect": "Data biometrik menumpuk tanpa batas waktu.",
+  "recommendation": "Tetapkan masa simpan dan jadwalkan penghapusan otomatis.",
+  "fix": "retention",
+  "type": "absent",
+  "tech": [
+   "camera"
+  ],
+  "evidence": "retention"
+ }
+]

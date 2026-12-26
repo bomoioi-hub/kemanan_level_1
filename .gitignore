@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Hasil audit dan paket
+.audit/
+dist/
+
+# Rahasia
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editor dan sistem operasi
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

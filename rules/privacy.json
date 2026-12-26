@@ -1,0 +1,75 @@
+[
+ {
+  "id": "LOG-SENSITIVE",
+  "control": "C1-14",
+  "module": "privacy",
+  "level": 1,
+  "title": "Data sensitif ditulis ke log",
+  "likelihood": 3,
+  "impact": 3,
+  "confidence": "medium",
+  "pattern": "\\b(Log::\\w+|logger|error_log|console\\.(log|info|debug)|logging\\.\\w+|print)\\s*\\(.*(\\$?password|passwd|\\btoken\\b|\\$request->all\\(\\)|latitude|\\bnik\\b|embedding|descriptor)",
+  "cwe": "CWE-532",
+  "owasp": "A09:2025",
+  "description": "Pernyataan log memuat kredensial, lokasi, atau data biometrik.",
+  "effect": "Data pribadi tersimpan di log yang aksesnya lebih longgar.",
+  "recommendation": "Catat pengenal internal saja, bukan nilainya.",
+  "fix": "log-mask",
+  "ext": [
+   "php",
+   "py",
+   "js",
+   "ts",
+   "mjs",
+   "cjs",
+   "vue"
+  ],
+  "flags": "i"
+ },
+ {
+  "id": "PRIV-BIOMETRIC-PLAIN",
+  "control": "C-PRIV-04",
+  "module": "privacy",
+  "level": 2,
+  "title": "Kolom biometrik kemungkinan tanpa enkripsi",
+  "likelihood": 3,
+  "impact": 4,
+  "confidence": "low",
+  "pattern": "->(text|longText|mediumText|json|binary|string)\\(\\s*['\\\"](face_?(descriptor|embedding|encoding|vector|data)|descriptor|embedding\\w*|fingerprint\\w*|sidik_\\w+|wajah_\\w+)['\\\"]",
+  "cwe": "CWE-312",
+  "owasp": "A04:2025",
+  "description": "Templat wajah atau sidik jari disimpan pada kolom biasa. Periksa apakah model memakai cast encrypted.",
+  "effect": "Data biometrik tidak dapat diganti bila bocor.",
+  "recommendation": "Gunakan cast encrypted atau enkripsi tingkat aplikasi.",
+  "fix": "encrypt-cast",
+  "ext": [
+   "php"
+  ],
+  "flags": "i"
+ },
+ {
+  "id": "PRIV-NO-CONSENT",
+  "control": "C-PRIV-05",
+  "module": "privacy",
+  "level": 2,
+  "title": "Tidak ditemukan persetujuan atau kebijakan privasi",
+  "likelihood": 2,
+  "impact": 3,
+  "confidence": "low",
+  "cwe": "CWE-359",
+  "owasp": "A06:2025",
+  "description": "Tidak ada teks kebijakan privasi atau pencatatan persetujuan.",
+  "effect": "Dasar pemrosesan data pribadi sulit dibuktikan.",
+  "recommendation": "Sediakan kebijakan privasi dan catat persetujuan beserta versinya.",
+  "fix": "consent",
+  "type": "absent",
+  "tech": [
+   "gps",
+   "camera",
+   "biometric",
+   "attendance"
+  ],
+  "evidence": "consent",
+  "uu": "UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi"
+ }
+]

@@ -1,0 +1,72 @@
+[
+ {
+  "id": "SRV-VERSION",
+  "control": "C1-06",
+  "module": "server",
+  "level": 1,
+  "title": "Versi server diumumkan",
+  "likelihood": 3,
+  "impact": 1,
+  "confidence": "high",
+  "pattern": "^\\s*ServerTokens\\s+(Full|OS|Minor|Major)\\b|^\\s*server_tokens\\s+on|^\\s*expose_php\\s*=\\s*On",
+  "cwe": "CWE-497",
+  "owasp": "A02:2025",
+  "description": "Konfigurasi menampilkan versi perangkat lunak server.",
+  "effect": "Memudahkan pencocokan versi dengan kerentanan yang telah diketahui.",
+  "recommendation": "Gunakan ServerTokens Prod, server_tokens off, atau expose_php = Off.",
+  "fix": "server-hardening",
+  "ext": [
+   "conf",
+   "ini"
+  ],
+  "files": [
+   ".htaccess"
+  ],
+  "flags": "i"
+ },
+ {
+  "id": "SRV-DIRLIST",
+  "control": "C1-16",
+  "module": "server",
+  "level": 1,
+  "title": "Daftar isi direktori terbuka",
+  "likelihood": 3,
+  "impact": 3,
+  "confidence": "high",
+  "pattern": "^\\s*Options\\b(?=.*[\\s+]Indexes\\b)|^\\s*autoindex\\s+on\\b",
+  "cwe": "CWE-548",
+  "owasp": "A02:2025",
+  "description": "Directory listing diaktifkan.",
+  "effect": "Nama berkas unggahan, cadangan, atau skrip dapat dijelajahi.",
+  "recommendation": "Gunakan Options -Indexes atau autoindex off.",
+  "fix": "server-hardening",
+  "ext": [
+   "conf"
+  ],
+  "files": [
+   ".htaccess"
+  ],
+  "flags": "i"
+ },
+ {
+  "id": "SRV-PMA-OPEN",
+  "control": "C1-16",
+  "module": "server",
+  "level": 1,
+  "title": "Aturan akses terbuka pada konfigurasi XAMPP",
+  "likelihood": 3,
+  "impact": 4,
+  "confidence": "low",
+  "pattern": "^\\s*Require\\s+all\\s+granted",
+  "cwe": "CWE-284",
+  "owasp": "A02:2025",
+  "description": "httpd-xampp.conf mengizinkan semua alamat, kemungkinan termasuk phpMyAdmin.",
+  "effect": "Panel basis data dapat dijangkau dari jaringan.",
+  "recommendation": "Batasi dengan Require local pada direktori phpMyAdmin.",
+  "fix": "server-hardening",
+  "files": [
+   "httpd-xampp.conf"
+  ],
+  "flags": "i"
+ }
+]

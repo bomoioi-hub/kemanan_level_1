@@ -1,0 +1,24 @@
+{
+ "catatan": "Kebijakan penilaian internal ASAS yang dapat diubah. Bukan pengganti CVSS.",
+ "bands": [
+  {"min": 1, "max": 4, "level": 1, "label": "Sangat Rendah", "label_en": "Very Low", "priority": "P4"},
+  {"min": 5, "max": 8, "level": 2, "label": "Rendah", "label_en": "Low", "priority": "P3"},
+  {"min": 9, "max": 12, "level": 3, "label": "Sedang", "label_en": "Medium", "priority": "P2"},
+  {"min": 13, "max": 19, "level": 4, "label": "Tinggi", "label_en": "High", "priority": "P1"},
+  {"min": 20, "max": 25, "level": 5, "label": "Kritis", "label_en": "Critical", "priority": "P0"}
+ ],
+ "likelihood": {
+  "1": "hampir tidak mungkin, perlu kondisi khusus",
+  "2": "kecil, perlu akses atau kesalahan lain lebih dulu",
+  "3": "mungkin, bergantung pada asal data atau konteks",
+  "4": "besar, dapat dipicu pengguna biasa",
+  "5": "sangat besar, input langsung tanpa pelindung terlihat"
+ },
+ "impact": {
+  "1": "informasi teknis kecil",
+  "2": "membantu serangan lain, tanpa akses data",
+  "3": "sebagian data atau fungsi terpengaruh",
+  "4": "data pribadi, akun, atau integritas proses terpengaruh",
+  "5": "penguasaan basis data, server, atau seluruh akun"
+ }
+}

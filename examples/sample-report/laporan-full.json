@@ -1,0 +1,2011 @@
+{
+ "summary": {
+  "date": "2026-12-27T02:19:57+07:00",
+  "command": "AUDIT SECURITY",
+  "mode": "eco",
+  "kind": "penuh",
+  "reason": "",
+  "scanned": 8,
+  "total_files": 8,
+  "skipped_large": [],
+  "unread": [],
+  "excluded": [],
+  "stats": {
+   "baru": 32,
+   "diperbaiki": 0,
+   "muncul_kembali": 0
+  },
+  "partial": false,
+  "locks_changed": [],
+  "related": [],
+  "application": "contoh-absensi",
+  "framework": "Laravel, MySQL/MariaDB, GPS, Kamera, Absensi, Biometrik, REST API",
+  "technologies": {
+   "laravel": "artisan",
+   "gps": "app/Http/Controllers/AbsensiController.php",
+   "attendance": "app/Http/Controllers/AbsensiController.php",
+   "api": "app/Http/Controllers/AbsensiController.php",
+   "biometric": "database/migrations/2026_01_01_000000_create_absensi_table.php",
+   "mysql": "public/login.php",
+   "camera": "resources/views/absen.blade.php",
+   "web": "aplikasi web"
+  },
+  "modules": [
+   "level-1",
+   "level-2",
+   "authentication",
+   "authorization",
+   "api",
+   "database",
+   "gps",
+   "camera",
+   "attendance",
+   "privacy",
+   "laravel",
+   "server"
+  ],
+  "scope": "SECURITY",
+  "counts": {
+   "Very Low": 5,
+   "Low": 4,
+   "Medium": 17,
+   "High": 5,
+   "Critical": 1
+  },
+  "open": 32,
+  "verified": 0,
+  "fixed": 0,
+  "dismissed": 0,
+  "not_tested": 59,
+  "needs_review": 25,
+  "coverage": 15,
+  "outside": {
+   "total": 0,
+   "tinggi_kritis": 0
+  },
+  "controls": [
+   {
+    "id": "C1-01",
+    "module": "level-1",
+    "title": "Security headers",
+    "pointers": [],
+    "status": "NEEDS REVIEW",
+    "findings": [
+     "SEC-002"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C1-02",
+    "module": "level-1",
+    "title": "Content Security Policy",
+    "pointers": [],
+    "status": "NEEDS REVIEW",
+    "findings": [
+     "SEC-001"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C1-03",
+    "module": "level-1",
+    "title": "X-Content-Type-Options",
+    "pointers": [],
+    "status": "NEEDS REVIEW",
+    "findings": [
+     "SEC-005"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C1-04",
+    "module": "level-1",
+    "title": "Referrer Policy",
+    "pointers": [],
+    "status": "NEEDS REVIEW",
+    "findings": [
+     "SEC-004"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C1-05",
+    "module": "level-1",
+    "title": "Permissions Policy",
+    "pointers": [],
+    "status": "NEEDS REVIEW",
+    "findings": [
+     "SEC-003"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C1-06",
+    "module": "level-1",
+    "title": "Informasi versi server",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C1-07",
+    "module": "level-1",
+    "title": "Informasi versi framework",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C1-08",
+    "module": "level-1",
+    "title": "Informasi teknis yang terekspos",
+    "pointers": [],
+    "status": "PASS",
+    "note": "Tidak ada pola yang terdeteksi pada kode",
+    "method": "static"
+   },
+   {
+    "id": "C1-09",
+    "module": "level-1",
+    "title": "Pesan kesalahan terlalu informatif",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C1-10",
+    "module": "level-1",
+    "title": "Konfigurasi debug",
+    "pointers": [],
+    "status": "PASS",
+    "note": "Tidak ada pola yang terdeteksi pada kode",
+    "method": "static"
+   },
+   {
+    "id": "C1-11",
+    "module": "level-1",
+    "title": "Konfigurasi cache",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C1-12",
+    "module": "level-1",
+    "title": "Atribut keamanan cookie",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C1-13",
+    "module": "level-1",
+    "title": "Dokumentasi keamanan",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C1-14",
+    "module": "level-1",
+    "title": "Konfigurasi logging",
+    "pointers": [],
+    "status": "WARNING",
+    "findings": [
+     "PRIV-002"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C1-15",
+    "module": "level-1",
+    "title": "Pengelolaan file sementara",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C1-16",
+    "module": "level-1",
+    "title": "Konfigurasi direktori publik",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C1-17",
+    "module": "level-1",
+    "title": "Kebijakan privasi",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C1-18",
+    "module": "level-1",
+    "title": "Konfigurasi environment",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C1-19",
+    "module": "level-1",
+    "title": "Informasi sensitif dalam dokumentasi",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C1-20",
+    "module": "level-1",
+    "title": "Konfigurasi keamanan belum optimal",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C2-01",
+    "module": "level-2",
+    "title": "Autentikasi",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C2-02",
+    "module": "level-2",
+    "title": "Otorisasi",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C2-03",
+    "module": "level-2",
+    "title": "Role-Based Access Control",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C2-04",
+    "module": "level-2",
+    "title": "Kebijakan kata sandi",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C2-05",
+    "module": "level-2",
+    "title": "Hashing kata sandi",
+    "pointers": [],
+    "status": "FAIL",
+    "findings": [
+     "AUTH-004"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C2-06",
+    "module": "level-2",
+    "title": "Manajemen sesi",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C2-07",
+    "module": "level-2",
+    "title": "Masa berlaku sesi",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C2-08",
+    "module": "level-2",
+    "title": "Pembatasan percobaan login",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C2-09",
+    "module": "level-2",
+    "title": "Penguncian akun",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C2-10",
+    "module": "level-2",
+    "title": "Validasi input",
+    "pointers": [
+     "app/Http/Controllers/AbsensiController.php:13"
+    ],
+    "status": "NEEDS REVIEW",
+    "method": "bukti"
+   },
+   {
+    "id": "C2-11",
+    "module": "level-2",
+    "title": "Output encoding",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C2-12",
+    "module": "level-2",
+    "title": "Pencegahan SQL Injection",
+    "pointers": [],
+    "status": "FAIL",
+    "findings": [
+     "DB-002"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C2-13",
+    "module": "level-2",
+    "title": "Pencegahan XSS",
+    "pointers": [],
+    "status": "FAIL",
+    "findings": [
+     "SEC-008"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C2-14",
+    "module": "level-2",
+    "title": "Perlindungan CSRF",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C2-15",
+    "module": "level-2",
+    "title": "Validasi unggahan",
+    "pointers": [
+     "app/Http/Controllers/AbsensiController.php:22"
+    ],
+    "status": "WARNING",
+    "findings": [
+     "SEC-006"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C2-16",
+    "module": "level-2",
+    "title": "Validasi jenis berkas",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C2-17",
+    "module": "level-2",
+    "title": "Batas ukuran berkas",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C2-18",
+    "module": "level-2",
+    "title": "Autentikasi API",
+    "pointers": [],
+    "status": "NEEDS REVIEW",
+    "findings": [
+     "API-001"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C2-19",
+    "module": "level-2",
+    "title": "Otorisasi API",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C2-20",
+    "module": "level-2",
+    "title": "Pembatasan laju API",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C2-21",
+    "module": "level-2",
+    "title": "Konfigurasi CORS",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C2-22",
+    "module": "level-2",
+    "title": "Manajemen token",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C2-23",
+    "module": "level-2",
+    "title": "Manajemen rahasia",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C2-24",
+    "module": "level-2",
+    "title": "Konfigurasi environment",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C2-25",
+    "module": "level-2",
+    "title": "Kerentanan dependency",
+    "pointers": [],
+    "status": "WARNING",
+    "findings": [
+     "SEC-007"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C2-26",
+    "module": "level-2",
+    "title": "Hak akses basis data",
+    "pointers": [],
+    "status": "WARNING",
+    "findings": [
+     "DB-001"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C2-27",
+    "module": "level-2",
+    "title": "Audit trail",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C2-28",
+    "module": "level-2",
+    "title": "Security logging",
+    "pointers": [
+     "app/Http/Controllers/AbsensiController.php:18"
+    ],
+    "status": "NEEDS REVIEW",
+    "method": "bukti"
+   },
+   {
+    "id": "C2-29",
+    "module": "level-2",
+    "title": "Enkripsi data",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C2-30",
+    "module": "level-2",
+    "title": "Privasi data",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C2-31",
+    "module": "level-2",
+    "title": "Keamanan cadangan",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C2-32",
+    "module": "level-2",
+    "title": "Siklus hidup akun",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C2-33",
+    "module": "level-2",
+    "title": "Kontrol akses",
+    "pointers": [],
+    "status": "NEEDS REVIEW",
+    "findings": [
+     "AUTH-001",
+     "AUTH-002",
+     "AUTH-003"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C2-34",
+    "module": "level-2",
+    "title": "Retensi data",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C2-35",
+    "module": "level-2",
+    "title": "Penanganan galat",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C-GPS-01",
+    "module": "gps",
+    "title": "Validasi koordinat",
+    "pointers": [
+     "app/Http/Controllers/AbsensiController.php:14",
+     "database/migrations/2026_01_01_000000_create_absensi_table.php:13",
+     "resources/views/absen.blade.php:6"
+    ],
+    "status": "FAIL",
+    "findings": [
+     "GPS-003",
+     "GPS-004"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C-GPS-02",
+    "module": "gps",
+    "title": "Validasi polygon area",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C-GPS-03",
+    "module": "gps",
+    "title": "Validasi lokasi di sisi server",
+    "pointers": [],
+    "status": "WARNING",
+    "findings": [
+     "GPS-002",
+     "GPS-005"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C-GPS-04",
+    "module": "gps",
+    "title": "Validasi akurasi GPS",
+    "pointers": [],
+    "status": "NEEDS REVIEW",
+    "findings": [
+     "GPS-001"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C-GPS-05",
+    "module": "gps",
+    "title": "Konsistensi lokasi dan waktu",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C-GPS-06",
+    "module": "gps",
+    "title": "Pengelolaan riwayat lokasi",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C-GPS-07",
+    "module": "gps",
+    "title": "Perlindungan data geolokasi",
+    "pointers": [
+     "app/Http/Controllers/AbsensiController.php:14",
+     "database/migrations/2026_01_01_000000_create_absensi_table.php:13",
+     "resources/views/absen.blade.php:6"
+    ],
+    "status": "NEEDS REVIEW",
+    "method": "bukti"
+   },
+   {
+    "id": "C-GPS-08",
+    "module": "gps",
+    "title": "Pembatasan akses data lokasi",
+    "pointers": [
+     "app/Http/Controllers/AbsensiController.php:14",
+     "database/migrations/2026_01_01_000000_create_absensi_table.php:13",
+     "resources/views/absen.blade.php:6"
+    ],
+    "status": "NEEDS REVIEW",
+    "method": "bukti"
+   },
+   {
+    "id": "C-CAM-01",
+    "module": "camera",
+    "title": "Penggunaan kamera langsung",
+    "pointers": [
+     "resources/views/absen.blade.php:4"
+    ],
+    "status": "NEEDS REVIEW",
+    "findings": [
+     "CAM-004"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C-CAM-02",
+    "module": "camera",
+    "title": "Integritas rekaman video",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C-CAM-03",
+    "module": "camera",
+    "title": "Validasi metadata video",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C-CAM-04",
+    "module": "camera",
+    "title": "Validasi waktu perekaman",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C-CAM-05",
+    "module": "camera",
+    "title": "Perlindungan penyimpanan video",
+    "pointers": [
+     "app/Http/Controllers/AbsensiController.php:23"
+    ],
+    "status": "WARNING",
+    "findings": [
+     "CAM-003"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C-CAM-06",
+    "module": "camera",
+    "title": "Pembatasan akses rekaman",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C-CAM-07",
+    "module": "camera",
+    "title": "Validasi format video",
+    "pointers": [],
+    "status": "WARNING",
+    "findings": [
+     "CAM-002"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C-CAM-08",
+    "module": "camera",
+    "title": "Masa retensi",
+    "pointers": [],
+    "status": "NEEDS REVIEW",
+    "findings": [
+     "CAM-001"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C-CAM-09",
+    "module": "camera",
+    "title": "Perlindungan data biometrik",
+    "pointers": [
+     "database/migrations/2026_01_01_000000_create_absensi_table.php:15"
+    ],
+    "status": "NEEDS REVIEW",
+    "method": "bukti"
+   },
+   {
+    "id": "C-CAM-10",
+    "module": "camera",
+    "title": "Deteksi manipulasi",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C-ATT-01",
+    "module": "attendance",
+    "title": "Validasi identitas pegawai",
+    "pointers": [],
+    "status": "WARNING",
+    "findings": [
+     "ATT-003"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C-ATT-02",
+    "module": "attendance",
+    "title": "Validasi waktu absensi",
+    "pointers": [],
+    "status": "WARNING",
+    "findings": [
+     "ATT-004"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C-ATT-03",
+    "module": "attendance",
+    "title": "Validasi absensi masuk dan pulang",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C-ATT-04",
+    "module": "attendance",
+    "title": "Pencegahan duplikasi absensi",
+    "pointers": [],
+    "status": "NEEDS REVIEW",
+    "findings": [
+     "ATT-002"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C-ATT-05",
+    "module": "attendance",
+    "title": "Integritas data kehadiran",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C-ATT-06",
+    "module": "attendance",
+    "title": "Validasi absensi di sisi server",
+    "pointers": [
+     "app/Http/Controllers/AbsensiController.php:4",
+     "app/Http/Controllers/RekamanController.php:4",
+     "database/migrations/2026_01_01_000000_create_absensi_table.php:9",
+     "public/login.php:2",
+     "routes/api.php:2"
+    ],
+    "status": "NEEDS REVIEW",
+    "method": "bukti"
+   },
+   {
+    "id": "C-ATT-07",
+    "module": "attendance",
+    "title": "Pengamanan perubahan data",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C-ATT-08",
+    "module": "attendance",
+    "title": "Pengamanan persetujuan atasan",
+    "pointers": [
+     "app/Http/Controllers/AbsensiController.php:33",
+     "routes/api.php:8"
+    ],
+    "status": "NEEDS REVIEW",
+    "findings": [
+     "ATT-005"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C-ATT-09",
+    "module": "attendance",
+    "title": "Audit trail perubahan absensi",
+    "pointers": [],
+    "status": "NEEDS REVIEW",
+    "findings": [
+     "ATT-001"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C-ACC-01",
+    "module": "authorization",
+    "title": "Hak akses Super Admin",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C-ACC-02",
+    "module": "authorization",
+    "title": "Hak akses Administrator",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C-ACC-03",
+    "module": "authorization",
+    "title": "Hak akses Kepala instansi",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C-ACC-04",
+    "module": "authorization",
+    "title": "Hak akses Atasan langsung",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C-ACC-05",
+    "module": "authorization",
+    "title": "Hak akses Pegawai",
+    "pointers": [
+     "app/Http/Controllers/AbsensiController.php:25",
+     "database/migrations/2026_01_01_000000_create_absensi_table.php:11",
+     "public/login.php:3"
+    ],
+    "status": "NEEDS REVIEW",
+    "method": "bukti"
+   },
+   {
+    "id": "C-ACC-06",
+    "module": "authorization",
+    "title": "Hak akses Operator",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C-ACC-07",
+    "module": "authorization",
+    "title": "Pegawai hanya melihat datanya sendiri",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C-ACC-08",
+    "module": "authorization",
+    "title": "Atasan hanya melihat bawahannya",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C-PRIV-01",
+    "module": "privacy",
+    "title": "Perlindungan identitas pegawai",
+    "pointers": [
+     "public/login.php:3"
+    ],
+    "status": "NEEDS REVIEW",
+    "method": "bukti"
+   },
+   {
+    "id": "C-PRIV-02",
+    "module": "privacy",
+    "title": "Perlindungan data lokasi",
+    "pointers": [
+     "app/Http/Controllers/AbsensiController.php:14",
+     "database/migrations/2026_01_01_000000_create_absensi_table.php:13",
+     "resources/views/absen.blade.php:6"
+    ],
+    "status": "NEEDS REVIEW",
+    "method": "bukti"
+   },
+   {
+    "id": "C-PRIV-03",
+    "module": "privacy",
+    "title": "Perlindungan video",
+    "pointers": [
+     "app/Http/Controllers/AbsensiController.php:16",
+     "app/Http/Controllers/RekamanController.php:6",
+     "database/migrations/2026_01_01_000000_create_absensi_table.php:16",
+     "resources/views/absen.blade.php:1",
+     "routes/api.php:3"
+    ],
+    "status": "NEEDS REVIEW",
+    "method": "bukti"
+   },
+   {
+    "id": "C-PRIV-04",
+    "module": "privacy",
+    "title": "Perlindungan data biometrik",
+    "pointers": [
+     "database/migrations/2026_01_01_000000_create_absensi_table.php:15"
+    ],
+    "status": "NEEDS REVIEW",
+    "findings": [
+     "PRIV-003"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C-PRIV-05",
+    "module": "privacy",
+    "title": "Persetujuan dan dasar pemrosesan",
+    "pointers": [],
+    "status": "NEEDS REVIEW",
+    "findings": [
+     "PRIV-001"
+    ],
+    "method": "temuan"
+   },
+   {
+    "id": "C-PRIV-06",
+    "module": "privacy",
+    "title": "Kebijakan retensi",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C-PRIV-07",
+    "module": "privacy",
+    "title": "Penghapusan data",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C-PRIV-08",
+    "module": "privacy",
+    "title": "Pembatasan akses",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   },
+   {
+    "id": "C-PRIV-09",
+    "module": "privacy",
+    "title": "Pencatatan akses data sensitif",
+    "pointers": [],
+    "status": "NOT TESTED",
+    "method": "-"
+   }
+  ],
+  "state": "Partial",
+  "module_files": [
+   "modules/api-security.md",
+   "modules/attendance-security.md",
+   "modules/authentication.md",
+   "modules/authorization.md",
+   "modules/camera-security.md",
+   "modules/database-security.md",
+   "modules/gps-security.md",
+   "modules/level-1.md",
+   "modules/level-2.md",
+   "modules/privacy-security.md"
+  ]
+ },
+ "findings": [
+  {
+   "rule": "PHP-SQLI-INPUT",
+   "title": "SQL Injection: input pengguna langsung di query",
+   "module": "database",
+   "control": "C2-12",
+   "likelihood": 5,
+   "impact": 5,
+   "file": "public/login.php",
+   "line": 3,
+   "evidence": "$hasil = $db->query(\"SELECT * FROM pegawai WHERE nip = '\" . $_POST['nip'] . \"'\");",
+   "description": "Nilai superglobal digabungkan ke string SQL.",
+   "effect": "Penyerang dapat membaca, mengubah, atau menghapus isi basis data.",
+   "recommendation": "Gunakan prepared statement dengan parameter terikat.",
+   "fix": "sql-param",
+   "refs": [
+    "CWE-89",
+    "OWASP A05:2025"
+   ],
+   "status": "FAIL",
+   "method": "static",
+   "fingerprint": "8cab8b3e863c9507",
+   "score": 25,
+   "level": 5,
+   "risk": "Kritis",
+   "priority": "P0",
+   "basis": "L5: sangat besar, input langsung tanpa pelindung terlihat; I5: penguasaan basis data, server, atau seluruh akun",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "DB-002",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "HASH-WEAK",
+   "title": "Kata sandi di-hash dengan fungsi cepat (MD5/SHA)",
+   "module": "authentication",
+   "control": "C2-05",
+   "likelihood": 4,
+   "impact": 4,
+   "file": "public/login.php",
+   "line": 5,
+   "evidence": "if ($pegawai && $pegawai['password'] === md5($_POST['password'])) {",
+   "description": "Fungsi hash cepat dipakai untuk kata sandi.",
+   "effect": "Kata sandi mudah dipulihkan bila tabel pengguna bocor.",
+   "recommendation": "Gunakan password_hash() atau Hash::make().",
+   "fix": "password-hash",
+   "refs": [
+    "CWE-916",
+    "OWASP A04:2025"
+   ],
+   "status": "FAIL",
+   "method": "static",
+   "fingerprint": "fb55cf75e340ca95",
+   "score": 16,
+   "level": 4,
+   "risk": "Tinggi",
+   "priority": "P1",
+   "basis": "L4: besar, dapat dipicu pengguna biasa; I4: data pribadi, akun, atau integritas proses terpengaruh",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "AUTH-004",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "GPS-NO-SERVER-CHECK",
+   "title": "Tidak ditemukan validasi area di sisi server",
+   "module": "gps",
+   "control": "C-GPS-03",
+   "likelihood": 4,
+   "impact": 4,
+   "file": "(proyek)",
+   "line": 0,
+   "evidence": "Tidak ditemukan pada seluruh berkas yang dipindai",
+   "description": "Tidak ada perhitungan polygon, radius, atau fungsi spasial pada kode server.",
+   "effect": "Absensi dari luar lokasi dapat diterima.",
+   "recommendation": "Tambahkan pemeriksaan point-in-polygon di server.",
+   "fix": "gps-server",
+   "refs": [
+    "CWE-602",
+    "OWASP A06:2025"
+   ],
+   "status": "NEEDS REVIEW",
+   "method": "static",
+   "fingerprint": "93e91221eddad712",
+   "score": 16,
+   "level": 4,
+   "risk": "Tinggi",
+   "priority": "P1",
+   "basis": "L4: besar, dapat dipicu pengguna biasa; I4: data pribadi, akun, atau integritas proses terpengaruh",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "GPS-002",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "GPS-CLIENT-FLAG",
+   "title": "Status di dalam area dipercaya dari klien",
+   "module": "gps",
+   "control": "C-GPS-03",
+   "likelihood": 4,
+   "impact": 4,
+   "file": "app/Http/Controllers/AbsensiController.php",
+   "line": 19,
+   "evidence": "if (!$request->input('is_inside')) {",
+   "description": "Server menerima jarak atau status area hasil hitungan klien.",
+   "effect": "Pegawai dapat memalsukan lokasi dengan mengubah permintaan.",
+   "recommendation": "Hitung ulang polygon atau jarak di server dari koordinat mentah.",
+   "fix": "gps-server",
+   "refs": [
+    "CWE-602",
+    "OWASP A06:2025"
+   ],
+   "status": "WARNING",
+   "method": "static",
+   "fingerprint": "4c794f7d0fa12d0a",
+   "score": 16,
+   "level": 4,
+   "risk": "Tinggi",
+   "priority": "P1",
+   "basis": "L4: besar, dapat dipicu pengguna biasa; I4: data pribadi, akun, atau integritas proses terpengaruh",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "GPS-005",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "PHP-XSS-ECHO",
+   "title": "XSS: input pengguna dicetak tanpa escaping",
+   "module": "level-2",
+   "control": "C2-13",
+   "likelihood": 4,
+   "impact": 4,
+   "file": "public/login.php",
+   "line": 6,
+   "evidence": "echo 'Selamat datang ' . $_GET['nama'];",
+   "description": "Nilai superglobal dicetak langsung ke HTML.",
+   "effect": "Skrip berbahaya berjalan di peramban korban dan dapat mencuri sesi.",
+   "recommendation": "Bungkus dengan htmlspecialchars($v, ENT_QUOTES, 'UTF-8').",
+   "fix": "escape-output",
+   "refs": [
+    "CWE-79",
+    "OWASP A05:2025"
+   ],
+   "status": "FAIL",
+   "method": "static",
+   "fingerprint": "0ae2d46a4c84d7c1",
+   "score": 16,
+   "level": 4,
+   "risk": "Tinggi",
+   "priority": "P1",
+   "basis": "L4: besar, dapat dipicu pengguna biasa; I4: data pribadi, akun, atau integritas proses terpengaruh",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "SEC-008",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "ATT-ID-REQUEST",
+   "title": "Identitas pegawai diambil dari permintaan",
+   "module": "attendance",
+   "control": "C-ATT-01",
+   "likelihood": 3,
+   "impact": 5,
+   "file": "app/Http/Controllers/AbsensiController.php",
+   "line": 25,
+   "evidence": "'pegawai_id' => $request->pegawai_id,",
+   "description": "ID pegawai berasal dari klien. Pada form admin ini wajar, pada absensi mandiri tidak.",
+   "effect": "Pegawai dapat mengabsenkan orang lain.",
+   "recommendation": "Ambil ID dari sesi atau token, misalnya auth()->id().",
+   "fix": "authorize",
+   "refs": [
+    "CWE-639",
+    "OWASP A01:2025"
+   ],
+   "status": "WARNING",
+   "method": "static",
+   "fingerprint": "676a3475416975ef",
+   "score": 15,
+   "level": 4,
+   "risk": "Tinggi",
+   "priority": "P1",
+   "basis": "L3: mungkin, bergantung pada asal data atau konteks; I5: penguasaan basis data, server, atau seluruh akun",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "ATT-003",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "API-WRITE-NOAUTH",
+   "title": "Rute tulis API tanpa middleware autentikasi",
+   "module": "api",
+   "control": "C2-18",
+   "likelihood": 3,
+   "impact": 4,
+   "file": "routes/api.php",
+   "line": 6,
+   "evidence": "Route::post('/absensi', [AbsensiController::class, 'store']);",
+   "description": "routes/api.php tidak menyebut middleware auth sama sekali.",
+   "effect": "Pihak anonim dapat mengubah data.",
+   "recommendation": "Kelompokkan rute dengan middleware auth:sanctum atau setara.",
+   "fix": "api-auth",
+   "refs": [
+    "CWE-306",
+    "OWASP A01:2025"
+   ],
+   "status": "NEEDS REVIEW",
+   "method": "static",
+   "fingerprint": "a55363009dc6676d",
+   "score": 12,
+   "level": 3,
+   "risk": "Sedang",
+   "priority": "P2",
+   "basis": "L3: mungkin, bergantung pada asal data atau konteks; I4: data pribadi, akun, atau integritas proses terpengaruh",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "API-001",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "ATT-CLIENT-TIME",
+   "title": "Waktu absensi diambil dari klien",
+   "module": "attendance",
+   "control": "C-ATT-02",
+   "likelihood": 3,
+   "impact": 4,
+   "file": "app/Http/Controllers/AbsensiController.php",
+   "line": 26,
+   "evidence": "'jam_masuk' => $request->input('jam_masuk'),",
+   "description": "Jam perangkat dapat diubah pengguna.",
+   "effect": "Keterlambatan dapat disembunyikan dengan memundurkan jam perangkat.",
+   "recommendation": "Gunakan waktu server; waktu klien hanya sebagai pembanding.",
+   "fix": "server-time",
+   "refs": [
+    "CWE-345",
+    "OWASP A06:2025"
+   ],
+   "status": "WARNING",
+   "method": "static",
+   "fingerprint": "71af16a376ddb127",
+   "score": 12,
+   "level": 3,
+   "risk": "Sedang",
+   "priority": "P2",
+   "basis": "L3: mungkin, bergantung pada asal data atau konteks; I4: data pribadi, akun, atau integritas proses terpengaruh",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "ATT-004",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "ATT-APPROVE",
+   "title": "Aksi persetujuan tanpa pemeriksaan atasan",
+   "module": "attendance",
+   "control": "C-ATT-08",
+   "likelihood": 3,
+   "impact": 4,
+   "file": "app/Http/Controllers/AbsensiController.php",
+   "line": 33,
+   "evidence": "public function setujui($id)",
+   "description": "Tidak terlihat pemeriksaan role atau hubungan atasan di dekat fungsi ini.",
+   "effect": "Pegawai dapat menyetujui pengajuannya sendiri.",
+   "recommendation": "Periksa hubungan atasan-bawahan lewat Policy.",
+   "fix": "authorize",
+   "refs": [
+    "CWE-862",
+    "OWASP A01:2025"
+   ],
+   "status": "NEEDS REVIEW",
+   "method": "static",
+   "fingerprint": "328bc74de67c8a20",
+   "score": 12,
+   "level": 3,
+   "risk": "Sedang",
+   "priority": "P2",
+   "basis": "L3: mungkin, bergantung pada asal data atau konteks; I4: data pribadi, akun, atau integritas proses terpengaruh",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "ATT-005",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "LAR-IDOR",
+   "title": "Data diambil dari ID tanpa pemeriksaan kepemilikan",
+   "module": "authorization",
+   "control": "C2-33",
+   "likelihood": 3,
+   "impact": 4,
+   "file": "app/Http/Controllers/AbsensiController.php",
+   "line": 35,
+   "evidence": "$koreksi = Koreksi::find($id);",
+   "description": "Objek dicari dari ID permintaan dan berkas ini tidak memuat pemeriksaan otorisasi.",
+   "effect": "Pengguna dapat membuka atau mengubah data milik orang lain (IDOR/BOLA).",
+   "recommendation": "Gunakan Policy ($this->authorize) atau batasi query pada relasi pengguna.",
+   "fix": "authorize",
+   "refs": [
+    "CWE-639",
+    "OWASP A01:2025"
+   ],
+   "status": "NEEDS REVIEW",
+   "method": "static",
+   "fingerprint": "1f4570ddff2249bd",
+   "score": 12,
+   "level": 3,
+   "risk": "Sedang",
+   "priority": "P2",
+   "basis": "L3: mungkin, bergantung pada asal data atau konteks; I4: data pribadi, akun, atau integritas proses terpengaruh",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "AUTH-001",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "LAR-IDOR",
+   "title": "Data diambil dari ID tanpa pemeriksaan kepemilikan",
+   "module": "authorization",
+   "control": "C2-33",
+   "likelihood": 3,
+   "impact": 4,
+   "file": "app/Http/Controllers/RekamanController.php",
+   "line": 10,
+   "evidence": "return response()->json(Absensi::findOrFail($id));",
+   "description": "Objek dicari dari ID permintaan dan berkas ini tidak memuat pemeriksaan otorisasi.",
+   "effect": "Pengguna dapat membuka atau mengubah data milik orang lain (IDOR/BOLA).",
+   "recommendation": "Gunakan Policy ($this->authorize) atau batasi query pada relasi pengguna.",
+   "fix": "authorize",
+   "refs": [
+    "CWE-639",
+    "OWASP A01:2025"
+   ],
+   "status": "NEEDS REVIEW",
+   "method": "static",
+   "fingerprint": "590bda4658c3927e",
+   "score": 12,
+   "level": 3,
+   "risk": "Sedang",
+   "priority": "P2",
+   "basis": "L3: mungkin, bergantung pada asal data atau konteks; I4: data pribadi, akun, atau integritas proses terpengaruh",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "AUTH-002",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "PHP-IDOR",
+   "title": "ID dari URL dipakai tanpa pemeriksaan sesi",
+   "module": "authorization",
+   "control": "C2-33",
+   "likelihood": 3,
+   "impact": 4,
+   "file": "public/login.php",
+   "line": 3,
+   "evidence": "$hasil = $db->query(\"SELECT * FROM pegawai WHERE nip = '\" . $_POST['nip'] . \"'\");",
+   "description": "Berkas menerima ID dari klien tetapi tidak membaca sesi pengguna.",
+   "effect": "Data milik pengguna lain dapat diakses dengan mengganti ID.",
+   "recommendation": "Periksa sesi dan cocokkan pemilik data pada query.",
+   "fix": "authorize",
+   "refs": [
+    "CWE-639",
+    "OWASP A01:2025"
+   ],
+   "status": "NEEDS REVIEW",
+   "method": "static",
+   "fingerprint": "e7061b566a9c8008",
+   "score": 12,
+   "level": 3,
+   "risk": "Sedang",
+   "priority": "P2",
+   "basis": "L3: mungkin, bergantung pada asal data atau konteks; I4: data pribadi, akun, atau integritas proses terpengaruh",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "AUTH-003",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "CAM-PUBLIC-STORE",
+   "title": "Rekaman disimpan di penyimpanan publik",
+   "module": "camera",
+   "control": "C-CAM-05",
+   "likelihood": 3,
+   "impact": 4,
+   "file": "app/Http/Controllers/AbsensiController.php",
+   "line": 23,
+   "evidence": "$path = $berkas->storeAs('rekaman', $berkas->getClientOriginalName(), 'public');",
+   "description": "Berkas foto atau video diletakkan di lokasi yang dapat dibuka lewat URL.",
+   "effect": "Wajah dan rekaman pegawai dapat dilihat tanpa login.",
+   "recommendation": "Simpan di disk privat dan sajikan lewat rute berotorisasi.",
+   "fix": "private-store",
+   "refs": [
+    "CWE-552",
+    "OWASP A01:2025"
+   ],
+   "status": "WARNING",
+   "method": "static",
+   "fingerprint": "49250f1fb0c80695",
+   "score": 12,
+   "level": 3,
+   "risk": "Sedang",
+   "priority": "P2",
+   "basis": "L3: mungkin, bergantung pada asal data atau konteks; I4: data pribadi, akun, atau integritas proses terpengaruh",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "CAM-003",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "CAM-FILE-INPUT",
+   "title": "Foto atau video dapat dipilih dari galeri",
+   "module": "camera",
+   "control": "C-CAM-01",
+   "likelihood": 3,
+   "impact": 4,
+   "file": "resources/views/absen.blade.php",
+   "line": 2,
+   "evidence": "<input type=\"file\" name=\"foto\" accept=\"image/*\" capture=\"user\">",
+   "description": "Input berkas tidak menjamin rekaman berasal dari kamera langsung.",
+   "effect": "Foto lama atau milik orang lain dapat dipakai untuk absensi.",
+   "recommendation": "Gunakan getUserMedia dengan challenge sekali pakai dari server.",
+   "fix": "cam-live",
+   "refs": [
+    "CWE-345",
+    "OWASP A06:2025"
+   ],
+   "status": "NEEDS REVIEW",
+   "method": "static",
+   "fingerprint": "8a057914ee839bc0",
+   "score": 12,
+   "level": 3,
+   "risk": "Sedang",
+   "priority": "P2",
+   "basis": "L3: mungkin, bergantung pada asal data atau konteks; I4: data pribadi, akun, atau integritas proses terpengaruh",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "CAM-004",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "DB-ROOT-CODE",
+   "title": "Koneksi basis data memakai root tanpa kata sandi",
+   "module": "database",
+   "control": "C2-26",
+   "likelihood": 3,
+   "impact": 4,
+   "file": "public/login.php",
+   "line": 2,
+   "evidence": "$db = new mysqli('****', 'root', ''****'absensi');",
+   "description": "Bawaan XAMPP dipakai di kode aplikasi.",
+   "effect": "Kompromi aplikasi berarti kompromi seluruh basis data.",
+   "recommendation": "Buat akun basis data khusus dengan hak minimum.",
+   "fix": "db-user",
+   "refs": [
+    "CWE-258",
+    "OWASP A02:2025"
+   ],
+   "status": "WARNING",
+   "method": "static",
+   "fingerprint": "a021882c03166896",
+   "score": 12,
+   "level": 3,
+   "risk": "Sedang",
+   "priority": "P2",
+   "basis": "L3: mungkin, bergantung pada asal data atau konteks; I4: data pribadi, akun, atau integritas proses terpengaruh",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "DB-001",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "PRIV-BIOMETRIC-PLAIN",
+   "title": "Kolom biometrik kemungkinan tanpa enkripsi",
+   "module": "privacy",
+   "control": "C-PRIV-04",
+   "likelihood": 3,
+   "impact": 4,
+   "file": "database/migrations/2026_01_01_000000_create_absensi_table.php",
+   "line": 15,
+   "evidence": "$table->text('face_descriptor')->nullable();",
+   "description": "Templat wajah atau sidik jari disimpan pada kolom biasa. Periksa apakah model memakai cast encrypted.",
+   "effect": "Data biometrik tidak dapat diganti bila bocor.",
+   "recommendation": "Gunakan cast encrypted atau enkripsi tingkat aplikasi.",
+   "fix": "encrypt-cast",
+   "refs": [
+    "CWE-312",
+    "OWASP A04:2025"
+   ],
+   "status": "NEEDS REVIEW",
+   "method": "static",
+   "fingerprint": "1fba5865962428c1",
+   "score": 12,
+   "level": 3,
+   "risk": "Sedang",
+   "priority": "P2",
+   "basis": "L3: mungkin, bergantung pada asal data atau konteks; I4: data pribadi, akun, atau integritas proses terpengaruh",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "PRIV-003",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "UPLOAD-ORIGNAME",
+   "title": "Nama berkas asli dipakai saat unggah",
+   "module": "level-2",
+   "control": "C2-15",
+   "likelihood": 3,
+   "impact": 4,
+   "file": "app/Http/Controllers/AbsensiController.php",
+   "line": 23,
+   "evidence": "$path = $berkas->storeAs('rekaman', $berkas->getClientOriginalName(), 'public');",
+   "description": "Nama atau ekstensi dari klien menentukan nama simpan.",
+   "effect": "Skrip berbahaya terunggah dan dapat dijalankan, atau berkas lain tertimpa.",
+   "recommendation": "Buat nama acak di server dan turunkan ekstensi dari MIME hasil pemeriksaan.",
+   "fix": "upload-safe",
+   "refs": [
+    "CWE-434",
+    "OWASP A06:2025"
+   ],
+   "status": "WARNING",
+   "method": "static",
+   "fingerprint": "9f9e18c44967db7a",
+   "score": 12,
+   "level": 3,
+   "risk": "Sedang",
+   "priority": "P2",
+   "basis": "L3: mungkin, bergantung pada asal data atau konteks; I4: data pribadi, akun, atau integritas proses terpengaruh",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "SEC-006",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "ATT-NO-AUDIT",
+   "title": "Tidak ditemukan audit trail perubahan absensi",
+   "module": "attendance",
+   "control": "C-ATT-09",
+   "likelihood": 3,
+   "impact": 3,
+   "file": "(proyek)",
+   "line": 0,
+   "evidence": "Tidak ditemukan pada seluruh berkas yang dipindai",
+   "description": "Tidak ada pencatatan siapa mengubah data kehadiran.",
+   "effect": "Manipulasi data tidak dapat ditelusuri.",
+   "recommendation": "Catat pelaku, waktu, nilai lama, dan nilai baru pada setiap perubahan.",
+   "fix": "audit-trail",
+   "refs": [
+    "CWE-778",
+    "OWASP A09:2025"
+   ],
+   "status": "NEEDS REVIEW",
+   "method": "static",
+   "fingerprint": "11a3889b052b8fc5",
+   "score": 9,
+   "level": 3,
+   "risk": "Sedang",
+   "priority": "P2",
+   "basis": "L3: mungkin, bergantung pada asal data atau konteks; I3: sebagian data atau fungsi terpengaruh",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "ATT-001",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "ATT-NO-DEDUP",
+   "title": "Tidak ditemukan pencegahan absensi ganda",
+   "module": "attendance",
+   "control": "C-ATT-04",
+   "likelihood": 3,
+   "impact": 3,
+   "file": "(proyek)",
+   "line": 0,
+   "evidence": "Tidak ditemukan pada seluruh berkas yang dipindai",
+   "description": "Tidak ada unique index, firstOrCreate, atau pemeriksaan tanggal.",
+   "effect": "Satu pegawai dapat memiliki beberapa catatan pada hari yang sama.",
+   "recommendation": "Tambahkan unique index (pegawai, tanggal, jenis) pada basis data.",
+   "fix": "unique-index",
+   "refs": [
+    "CWE-837",
+    "OWASP A06:2025"
+   ],
+   "status": "NEEDS REVIEW",
+   "method": "static",
+   "fingerprint": "9545254b8c838607",
+   "score": 9,
+   "level": 3,
+   "risk": "Sedang",
+   "priority": "P2",
+   "basis": "L3: mungkin, bergantung pada asal data atau konteks; I3: sebagian data atau fungsi terpengaruh",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "ATT-002",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "CAM-NO-RETENTION",
+   "title": "Tidak ditemukan pengelolaan masa retensi rekaman",
+   "module": "camera",
+   "control": "C-CAM-08",
+   "likelihood": 3,
+   "impact": 3,
+   "file": "(proyek)",
+   "line": 0,
+   "evidence": "Tidak ditemukan pada seluruh berkas yang dipindai",
+   "description": "Tidak ada penjadwalan hapus atau pembersihan rekaman.",
+   "effect": "Data biometrik menumpuk tanpa batas waktu.",
+   "recommendation": "Tetapkan masa simpan dan jadwalkan penghapusan otomatis.",
+   "fix": "retention",
+   "refs": [
+    "CWE-459",
+    "OWASP A06:2025"
+   ],
+   "status": "NEEDS REVIEW",
+   "method": "static",
+   "fingerprint": "e17ad878369ab6b6",
+   "score": 9,
+   "level": 3,
+   "risk": "Sedang",
+   "priority": "P2",
+   "basis": "L3: mungkin, bergantung pada asal data atau konteks; I3: sebagian data atau fungsi terpengaruh",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "CAM-001",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "CAM-VALIDATION",
+   "title": "Validasi berkas kamera tidak membatasi jenis",
+   "module": "camera",
+   "control": "C-CAM-07",
+   "likelihood": 3,
+   "impact": 3,
+   "file": "app/Http/Controllers/AbsensiController.php",
+   "line": 16,
+   "evidence": "'video' => 'required|file',",
+   "description": "Aturan validasi tidak memuat mimes atau mimetypes.",
+   "effect": "Jenis berkas sembarang diterima.",
+   "recommendation": "Tambahkan mimetypes dan max pada aturan validasi.",
+   "fix": "upload-safe",
+   "refs": [
+    "CWE-434",
+    "OWASP A06:2025"
+   ],
+   "status": "WARNING",
+   "method": "static",
+   "fingerprint": "2589ae93ccf50366",
+   "score": 9,
+   "level": 3,
+   "risk": "Sedang",
+   "priority": "P2",
+   "basis": "L3: mungkin, bergantung pada asal data atau konteks; I3: sebagian data atau fungsi terpengaruh",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "CAM-002",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "GPS-NO-ACCURACY",
+   "title": "Akurasi GPS tidak diperiksa di server",
+   "module": "gps",
+   "control": "C-GPS-04",
+   "likelihood": 3,
+   "impact": 3,
+   "file": "(proyek)",
+   "line": 0,
+   "evidence": "Tidak ditemukan pada seluruh berkas yang dipindai",
+   "description": "Nilai accuracy tidak ditemukan pada kode server.",
+   "effect": "Lokasi berakurasi buruk atau tiruan diterima tanpa peringatan.",
+   "recommendation": "Simpan accuracy, tolak atau tandai bila melewati ambang.",
+   "fix": "gps-server",
+   "refs": [
+    "CWE-345",
+    "OWASP A06:2025"
+   ],
+   "status": "NEEDS REVIEW",
+   "method": "static",
+   "fingerprint": "d858fd8b8c7baa0b",
+   "score": 9,
+   "level": 3,
+   "risk": "Sedang",
+   "priority": "P2",
+   "basis": "L3: mungkin, bergantung pada asal data atau konteks; I3: sebagian data atau fungsi terpengaruh",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "GPS-001",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "LOG-SENSITIVE",
+   "title": "Data sensitif ditulis ke log",
+   "module": "privacy",
+   "control": "C1-14",
+   "likelihood": 3,
+   "impact": 3,
+   "file": "app/Http/Controllers/AbsensiController.php",
+   "line": 18,
+   "evidence": "Log::info('absensi', $request->all());",
+   "description": "Pernyataan log memuat kredensial, lokasi, atau data biometrik.",
+   "effect": "Data pribadi tersimpan di log yang aksesnya lebih longgar.",
+   "recommendation": "Catat pengenal internal saja, bukan nilainya.",
+   "fix": "log-mask",
+   "refs": [
+    "CWE-532",
+    "OWASP A09:2025"
+   ],
+   "status": "WARNING",
+   "method": "static",
+   "fingerprint": "5852683e51efa930",
+   "score": 9,
+   "level": 3,
+   "risk": "Sedang",
+   "priority": "P2",
+   "basis": "L3: mungkin, bergantung pada asal data atau konteks; I3: sebagian data atau fungsi terpengaruh",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "PRIV-002",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "GPS-NO-RANGE",
+   "title": "Validasi koordinat tanpa batas rentang",
+   "module": "gps",
+   "control": "C-GPS-01",
+   "likelihood": 3,
+   "impact": 2,
+   "file": "app/Http/Controllers/AbsensiController.php",
+   "line": 14,
+   "evidence": "'latitude' => 'required|numeric',",
+   "description": "Aturan validasi tidak membatasi lintang -90..90 dan bujur -180..180.",
+   "effect": "Koordinat mustahil tersimpan dan merusak perhitungan jarak.",
+   "recommendation": "Tambahkan between:-90,90 dan between:-180,180.",
+   "fix": "gps-range",
+   "refs": [
+    "CWE-20",
+    "OWASP A06:2025"
+   ],
+   "status": "FAIL",
+   "method": "static",
+   "fingerprint": "cbd8235fd75cc3d2",
+   "score": 6,
+   "level": 2,
+   "risk": "Rendah",
+   "priority": "P3",
+   "basis": "L3: mungkin, bergantung pada asal data atau konteks; I2: membantu serangan lain, tanpa akses data",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "GPS-003",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "GPS-NO-RANGE",
+   "title": "Validasi koordinat tanpa batas rentang",
+   "module": "gps",
+   "control": "C-GPS-01",
+   "likelihood": 3,
+   "impact": 2,
+   "file": "app/Http/Controllers/AbsensiController.php",
+   "line": 15,
+   "evidence": "'longitude' => 'required|numeric',",
+   "description": "Aturan validasi tidak membatasi lintang -90..90 dan bujur -180..180.",
+   "effect": "Koordinat mustahil tersimpan dan merusak perhitungan jarak.",
+   "recommendation": "Tambahkan between:-90,90 dan between:-180,180.",
+   "fix": "gps-range",
+   "refs": [
+    "CWE-20",
+    "OWASP A06:2025"
+   ],
+   "status": "FAIL",
+   "method": "static",
+   "fingerprint": "37c8bf788063dd1c",
+   "score": 6,
+   "level": 2,
+   "risk": "Rendah",
+   "priority": "P3",
+   "basis": "L3: mungkin, bergantung pada asal data atau konteks; I2: membantu serangan lain, tanpa akses data",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "GPS-004",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "PRIV-NO-CONSENT",
+   "title": "Tidak ditemukan persetujuan atau kebijakan privasi",
+   "module": "privacy",
+   "control": "C-PRIV-05",
+   "likelihood": 2,
+   "impact": 3,
+   "file": "(proyek)",
+   "line": 0,
+   "evidence": "Tidak ditemukan pada seluruh berkas yang dipindai",
+   "description": "Tidak ada teks kebijakan privasi atau pencatatan persetujuan.",
+   "effect": "Dasar pemrosesan data pribadi sulit dibuktikan.",
+   "recommendation": "Sediakan kebijakan privasi dan catat persetujuan beserta versinya.",
+   "fix": "consent",
+   "refs": [
+    "CWE-359",
+    "OWASP A06:2025",
+    "UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi"
+   ],
+   "status": "NEEDS REVIEW",
+   "method": "static",
+   "fingerprint": "ac1357684745ce8e",
+   "score": 6,
+   "level": 2,
+   "risk": "Rendah",
+   "priority": "P3",
+   "basis": "L2: kecil, perlu akses atau kesalahan lain lebih dulu; I3: sebagian data atau fungsi terpengaruh",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "PRIV-001",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "DEP-NO-LOCK",
+   "title": "Lock file dependency tidak ada",
+   "module": "level-2",
+   "control": "C2-25",
+   "likelihood": 2,
+   "impact": 3,
+   "file": "composer.json",
+   "line": 0,
+   "evidence": "tidak ada composer.lock",
+   "description": "Versi paket tidak terkunci.",
+   "effect": "Versi berbeda atau bermasalah dapat terpasang tanpa disadari.",
+   "recommendation": "Commit lock file, lalu jalankan composer audit atau npm audit.",
+   "fix": "lockfile",
+   "refs": [
+    "CWE-1104",
+    "OWASP A03:2025"
+   ],
+   "status": "WARNING",
+   "method": "static",
+   "fingerprint": "70f51bebbc86ed8f",
+   "score": 6,
+   "level": 2,
+   "risk": "Rendah",
+   "priority": "P3",
+   "basis": "L2: kecil, perlu akses atau kesalahan lain lebih dulu; I3: sebagian data atau fungsi terpengaruh",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "SEC-007",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "HDR-CSP",
+   "title": "Header Content-Security-Policy tidak ditemukan di kode",
+   "module": "level-1",
+   "control": "C1-02",
+   "likelihood": 2,
+   "impact": 2,
+   "file": "(proyek)",
+   "line": 0,
+   "evidence": "Tidak ditemukan pada seluruh berkas yang dipindai",
+   "description": "Header mungkin dipasang di server web. Pastikan lewat SECURITY DYNAMIC pada target yang diizinkan.",
+   "effect": "Lapisan pertahanan terhadap XSS berkurang.",
+   "recommendation": "Tetapkan Content-Security-Policy pada middleware atau server web.",
+   "fix": "headers",
+   "refs": [
+    "CWE-693",
+    "OWASP A02:2025"
+   ],
+   "status": "NEEDS REVIEW",
+   "method": "static",
+   "fingerprint": "b9b874aa3cc498fa",
+   "score": 4,
+   "level": 1,
+   "risk": "Sangat Rendah",
+   "priority": "P4",
+   "basis": "L2: kecil, perlu akses atau kesalahan lain lebih dulu; I2: membantu serangan lain, tanpa akses data",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "SEC-001",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "HDR-FRAME",
+   "title": "Header X-Frame-Options / frame-ancestors tidak ditemukan di kode",
+   "module": "level-1",
+   "control": "C1-01",
+   "likelihood": 2,
+   "impact": 2,
+   "file": "(proyek)",
+   "line": 0,
+   "evidence": "Tidak ditemukan pada seluruh berkas yang dipindai",
+   "description": "Header mungkin dipasang di server web. Pastikan lewat SECURITY DYNAMIC pada target yang diizinkan.",
+   "effect": "Halaman dapat dibingkai untuk clickjacking.",
+   "recommendation": "Tetapkan X-Frame-Options / frame-ancestors pada middleware atau server web.",
+   "fix": "headers",
+   "refs": [
+    "CWE-1021",
+    "OWASP A02:2025"
+   ],
+   "status": "NEEDS REVIEW",
+   "method": "static",
+   "fingerprint": "ac9d0e7e841e9ab1",
+   "score": 4,
+   "level": 1,
+   "risk": "Sangat Rendah",
+   "priority": "P4",
+   "basis": "L2: kecil, perlu akses atau kesalahan lain lebih dulu; I2: membantu serangan lain, tanpa akses data",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "SEC-002",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "HDR-PERMISSIONS",
+   "title": "Header Permissions-Policy tidak ditemukan di kode",
+   "module": "level-1",
+   "control": "C1-05",
+   "likelihood": 2,
+   "impact": 2,
+   "file": "(proyek)",
+   "line": 0,
+   "evidence": "Tidak ditemukan pada seluruh berkas yang dipindai",
+   "description": "Header mungkin dipasang di server web. Pastikan lewat SECURITY DYNAMIC pada target yang diizinkan.",
+   "effect": "Akses kamera dan lokasi tidak dibatasi pada asal sendiri.",
+   "recommendation": "Tetapkan Permissions-Policy pada middleware atau server web.",
+   "fix": "headers",
+   "refs": [
+    "CWE-693",
+    "OWASP A02:2025"
+   ],
+   "status": "NEEDS REVIEW",
+   "method": "static",
+   "fingerprint": "63c1c98e9346a9b5",
+   "score": 4,
+   "level": 1,
+   "risk": "Sangat Rendah",
+   "priority": "P4",
+   "basis": "L2: kecil, perlu akses atau kesalahan lain lebih dulu; I2: membantu serangan lain, tanpa akses data",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "SEC-003",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "HDR-XCTO",
+   "title": "Header X-Content-Type-Options tidak ditemukan di kode",
+   "module": "level-1",
+   "control": "C1-03",
+   "likelihood": 2,
+   "impact": 2,
+   "file": "(proyek)",
+   "line": 0,
+   "evidence": "Tidak ditemukan pada seluruh berkas yang dipindai",
+   "description": "Header mungkin dipasang di server web. Pastikan lewat SECURITY DYNAMIC pada target yang diizinkan.",
+   "effect": "Peramban dapat menebak jenis berkas secara keliru.",
+   "recommendation": "Tetapkan X-Content-Type-Options pada middleware atau server web.",
+   "fix": "headers",
+   "refs": [
+    "CWE-693",
+    "OWASP A02:2025"
+   ],
+   "status": "NEEDS REVIEW",
+   "method": "static",
+   "fingerprint": "2ab218990df1a70c",
+   "score": 4,
+   "level": 1,
+   "risk": "Sangat Rendah",
+   "priority": "P4",
+   "basis": "L2: kecil, perlu akses atau kesalahan lain lebih dulu; I2: membantu serangan lain, tanpa akses data",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "SEC-005",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  },
+  {
+   "rule": "HDR-REFERRER",
+   "title": "Header Referrer-Policy tidak ditemukan di kode",
+   "module": "level-1",
+   "control": "C1-04",
+   "likelihood": 2,
+   "impact": 1,
+   "file": "(proyek)",
+   "line": 0,
+   "evidence": "Tidak ditemukan pada seluruh berkas yang dipindai",
+   "description": "Header mungkin dipasang di server web. Pastikan lewat SECURITY DYNAMIC pada target yang diizinkan.",
+   "effect": "URL internal dapat terkirim ke situs lain.",
+   "recommendation": "Tetapkan Referrer-Policy pada middleware atau server web.",
+   "fix": "headers",
+   "refs": [
+    "CWE-200",
+    "OWASP A02:2025"
+   ],
+   "status": "NEEDS REVIEW",
+   "method": "static",
+   "fingerprint": "fea89bc7990ae5e9",
+   "score": 2,
+   "level": 1,
+   "risk": "Sangat Rendah",
+   "priority": "P4",
+   "basis": "L2: kecil, perlu akses atau kesalahan lain lebih dulu; I1: informasi teknis kecil",
+   "last_seen": "2026-12-27T02:19:57+07:00",
+   "note": "",
+   "id": "SEC-004",
+   "first_seen": "2026-12-27T02:19:57+07:00"
+  }
+ ],
+ "fixed": []
+}

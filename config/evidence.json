@@ -1,0 +1,167 @@
+{
+ "login": {
+  "pattern": "password_verify|Auth::attempt|->attempt\\(|bcrypt\\.compare|check_password|authenticate\\(",
+  "ext": [
+   "php",
+   "py",
+   "js",
+   "ts",
+   "mjs",
+   "cjs"
+  ]
+ },
+ "ratelimit": {
+  "pattern": "throttle|RateLimiter|rate_?limit|slowapi|express-rate-limit|login_attempts|percobaan|ThrottlesLogins|hasTooManyLoginAttempts",
+  "ext": [
+   "php",
+   "py",
+   "js",
+   "ts",
+   "mjs",
+   "cjs",
+   "json",
+   "txt"
+  ],
+  "flags": "i"
+ },
+ "geo_server": {
+  "pattern": "haversine|ST_Contains|ST_Within|ST_Distance|point_?in_?polygon|is_?point_?in|\\bacos\\(|\\batan2\\(|geofence|(dalam|in|inside)_?(radius|area|polygon)\\w*\\s*\\(|shapely",
+  "ext": [
+   "php",
+   "py",
+   "sql"
+  ],
+  "flags": "i"
+ },
+ "gps_accuracy": {
+  "pattern": "accuracy|akurasi",
+  "ext": [
+   "php",
+   "py"
+  ],
+  "flags": "i"
+ },
+ "retention": {
+  "pattern": "retention|retensi|prunable|\\bprune\\b|purge|hapus_?(lama|otomatis)|masa_?simpan",
+  "ext": [
+   "php",
+   "py",
+   "sql",
+   "yml"
+  ],
+  "flags": "i"
+ },
+ "dedup": {
+  "pattern": "->unique\\(\\s*\\[|firstOrCreate|updateOrCreate|UNIQUE\\s+(KEY|INDEX)|Rule::unique|sudah_?absen|whereDate\\(|unique_together|UniqueConstraint",
+  "ext": [
+   "php",
+   "py",
+   "sql"
+  ],
+  "flags": "i"
+ },
+ "audit_trail": {
+  "pattern": "activity_?log|audit_?(log|trail)|Auditable|log_?aktivitas|riwayat_?perubahan|LogsActivity",
+  "ext": [
+   "php",
+   "py",
+   "sql"
+  ],
+  "flags": "i"
+ },
+ "consent": {
+  "pattern": "kebijakan.?privasi|privacy.?policy|persetujuan.?(data|privasi)|\\bconsent\\b",
+  "ext": [
+   "php",
+   "py",
+   "html",
+   "vue",
+   "md",
+   "js"
+  ],
+  "flags": "i"
+ },
+ "csp": {
+  "pattern": "Content-Security-Policy|\\bhelmet\\(|CSP_DEFAULT_SRC|SECURE_CSP|Talisman\\(",
+  "ext": [
+   "php",
+   "py",
+   "js",
+   "ts",
+   "mjs",
+   "cjs",
+   "html",
+   "conf"
+  ],
+  "files": [
+   ".htaccess"
+  ],
+  "flags": "i"
+ },
+ "xcto": {
+  "pattern": "X-Content-Type-Options|\\bhelmet\\(|SECURE_CONTENT_TYPE_NOSNIFF|SecurityMiddleware|Talisman\\(",
+  "ext": [
+   "php",
+   "py",
+   "js",
+   "ts",
+   "mjs",
+   "cjs",
+   "conf"
+  ],
+  "files": [
+   ".htaccess"
+  ],
+  "flags": "i"
+ },
+ "referrer": {
+  "pattern": "Referrer-Policy|\\bhelmet\\(|SECURE_REFERRER_POLICY|name=.referrer|SecurityMiddleware|Talisman\\(",
+  "ext": [
+   "php",
+   "py",
+   "js",
+   "ts",
+   "mjs",
+   "cjs",
+   "html",
+   "conf"
+  ],
+  "files": [
+   ".htaccess"
+  ],
+  "flags": "i"
+ },
+ "permissions": {
+  "pattern": "Permissions-Policy|Feature-Policy",
+  "ext": [
+   "php",
+   "py",
+   "js",
+   "ts",
+   "mjs",
+   "cjs",
+   "conf"
+  ],
+  "files": [
+   ".htaccess"
+  ],
+  "flags": "i"
+ },
+ "frame": {
+  "pattern": "X-Frame-Options|frame-ancestors|\\bhelmet\\(|XFrameOptionsMiddleware|Talisman\\(",
+  "ext": [
+   "php",
+   "py",
+   "js",
+   "ts",
+   "mjs",
+   "cjs",
+   "html",
+   "conf"
+  ],
+  "files": [
+   ".htaccess"
+  ],
+  "flags": "i"
+ }
+}

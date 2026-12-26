@@ -1,0 +1,753 @@
+[
+ {
+  "id": "C1-01",
+  "module": "level-1",
+  "title": "Security headers",
+  "evidence": "X-Frame-Options|Strict-Transport-Security|helmet\\("
+ },
+ {
+  "id": "C1-02",
+  "module": "level-1",
+  "title": "Content Security Policy",
+  "evidence": "Content-Security-Policy"
+ },
+ {
+  "id": "C1-03",
+  "module": "level-1",
+  "title": "X-Content-Type-Options",
+  "evidence": "X-Content-Type-Options"
+ },
+ {
+  "id": "C1-04",
+  "module": "level-1",
+  "title": "Referrer Policy",
+  "evidence": "Referrer-Policy"
+ },
+ {
+  "id": "C1-05",
+  "module": "level-1",
+  "title": "Permissions Policy",
+  "evidence": "Permissions-Policy"
+ },
+ {
+  "id": "C1-06",
+  "module": "level-1",
+  "title": "Informasi versi server",
+  "evidence": "ServerTokens|server_tokens|expose_php"
+ },
+ {
+  "id": "C1-07",
+  "module": "level-1",
+  "title": "Informasi versi framework",
+  "evidence": "X-Powered-By|x-powered-by|app\\(\\)->version"
+ },
+ {
+  "id": "C1-08",
+  "module": "level-1",
+  "title": "Informasi teknis yang terekspos",
+  "auto": true
+ },
+ {
+  "id": "C1-09",
+  "module": "level-1",
+  "title": "Pesan kesalahan terlalu informatif",
+  "evidence": "catch\\s*\\(|except\\s+\\w+"
+ },
+ {
+  "id": "C1-10",
+  "module": "level-1",
+  "title": "Konfigurasi debug",
+  "auto": true
+ },
+ {
+  "id": "C1-11",
+  "module": "level-1",
+  "title": "Konfigurasi cache",
+  "evidence": "Cache-Control|no-store"
+ },
+ {
+  "id": "C1-12",
+  "module": "level-1",
+  "title": "Atribut keamanan cookie",
+  "evidence": "httponly|http_only|samesite|same_site"
+ },
+ {
+  "id": "C1-13",
+  "module": "level-1",
+  "title": "Dokumentasi keamanan",
+  "evidence": "SECURITY\\.md|Pelaporan kerentanan"
+ },
+ {
+  "id": "C1-14",
+  "module": "level-1",
+  "title": "Konfigurasi logging",
+  "evidence": "LOG_CHANNEL|LOG_LEVEL|logging\\.config"
+ },
+ {
+  "id": "C1-15",
+  "module": "level-1",
+  "title": "Pengelolaan file sementara",
+  "evidence": "tmpfile|tempnam|sys_get_temp_dir|tempfile\\."
+ },
+ {
+  "id": "C1-16",
+  "module": "level-1",
+  "title": "Konfigurasi direktori publik",
+  "evidence": "DocumentRoot|RewriteRule|Options\\s"
+ },
+ {
+  "id": "C1-17",
+  "module": "level-1",
+  "title": "Kebijakan privasi",
+  "evidence": "kebijakan.?privasi|privacy.?policy"
+ },
+ {
+  "id": "C1-18",
+  "module": "level-1",
+  "title": "Konfigurasi environment",
+  "evidence": "^APP_ENV|NODE_ENV|DJANGO_SETTINGS"
+ },
+ {
+  "id": "C1-19",
+  "module": "level-1",
+  "title": "Informasi sensitif dalam dokumentasi",
+  "evidence": "(password|sandi|token)\\s*[:=]\\s*\\S+"
+ },
+ {
+  "id": "C1-20",
+  "module": "level-1",
+  "title": "Konfigurasi keamanan belum optimal"
+ },
+ {
+  "id": "C2-01",
+  "module": "level-2",
+  "title": "Autentikasi",
+  "evidence": "Auth::|password_verify|passport|login_required"
+ },
+ {
+  "id": "C2-02",
+  "module": "level-2",
+  "title": "Otorisasi",
+  "evidence": "authorize\\(|Gate::|Policy|permission_required"
+ },
+ {
+  "id": "C2-03",
+  "module": "level-2",
+  "title": "Role-Based Access Control",
+  "evidence": "hasRole|role:|Role::|\\brole\\b"
+ },
+ {
+  "id": "C2-04",
+  "module": "level-2",
+  "title": "Kebijakan kata sandi",
+  "evidence": "Password::min|min:8|strlen\\(\\$pass|AUTH_PASSWORD_VALIDATORS"
+ },
+ {
+  "id": "C2-05",
+  "module": "level-2",
+  "title": "Hashing kata sandi",
+  "evidence": "password_hash|Hash::make|bcrypt|argon2"
+ },
+ {
+  "id": "C2-06",
+  "module": "level-2",
+  "title": "Manajemen sesi",
+  "evidence": "session_start|session\\(|SESSION_DRIVER"
+ },
+ {
+  "id": "C2-07",
+  "module": "level-2",
+  "title": "Masa berlaku sesi",
+  "evidence": "SESSION_LIFETIME|gc_maxlifetime|cookie_lifetime|SESSION_COOKIE_AGE"
+ },
+ {
+  "id": "C2-08",
+  "module": "level-2",
+  "title": "Pembatasan percobaan login",
+  "evidence": "throttle|RateLimiter|login_attempts"
+ },
+ {
+  "id": "C2-09",
+  "module": "level-2",
+  "title": "Penguncian akun",
+  "evidence": "locked_until|is_locked|lockout|kunci_akun"
+ },
+ {
+  "id": "C2-10",
+  "module": "level-2",
+  "title": "Validasi input",
+  "evidence": "->validate\\(|filter_var|FormRequest|BaseModel"
+ },
+ {
+  "id": "C2-11",
+  "module": "level-2",
+  "title": "Output encoding",
+  "evidence": "htmlspecialchars|\\{\\{|escapeHtml"
+ },
+ {
+  "id": "C2-12",
+  "module": "level-2",
+  "title": "Pencegahan SQL Injection",
+  "evidence": "->prepare\\(|bindParam|bind_param"
+ },
+ {
+  "id": "C2-13",
+  "module": "level-2",
+  "title": "Pencegahan XSS",
+  "evidence": "htmlspecialchars|DOMPurify"
+ },
+ {
+  "id": "C2-14",
+  "module": "level-2",
+  "title": "Perlindungan CSRF",
+  "evidence": "@csrf|csrf_token|csurf"
+ },
+ {
+  "id": "C2-15",
+  "module": "level-2",
+  "title": "Validasi unggahan",
+  "evidence": "\\$_FILES|->file\\(|multer|UploadFile"
+ },
+ {
+  "id": "C2-16",
+  "module": "level-2",
+  "title": "Validasi jenis berkas",
+  "evidence": "mimes:|mimetypes:|finfo|mime_content_type"
+ },
+ {
+  "id": "C2-17",
+  "module": "level-2",
+  "title": "Batas ukuran berkas",
+  "evidence": "max:\\d+|upload_max_filesize|MAX_CONTENT_LENGTH|\\['size'\\]"
+ },
+ {
+  "id": "C2-18",
+  "module": "level-2",
+  "title": "Autentikasi API",
+  "evidence": "auth:sanctum|auth:api|Bearer"
+ },
+ {
+  "id": "C2-19",
+  "module": "level-2",
+  "title": "Otorisasi API",
+  "evidence": "tokenCan|abilities|scopes"
+ },
+ {
+  "id": "C2-20",
+  "module": "level-2",
+  "title": "Pembatasan laju API",
+  "evidence": "throttle:|RateLimiter"
+ },
+ {
+  "id": "C2-21",
+  "module": "level-2",
+  "title": "Konfigurasi CORS",
+  "evidence": "allowed_origins|Access-Control-Allow|CORSMiddleware|cors\\("
+ },
+ {
+  "id": "C2-22",
+  "module": "level-2",
+  "title": "Manajemen token",
+  "evidence": "createToken|jwt\\.|expires_at|refresh_token"
+ },
+ {
+  "id": "C2-23",
+  "module": "level-2",
+  "title": "Manajemen rahasia",
+  "evidence": "getenv|env\\(|process\\.env|os\\.environ"
+ },
+ {
+  "id": "C2-24",
+  "module": "level-2",
+  "title": "Konfigurasi environment",
+  "evidence": "^APP_ENV|\\.env"
+ },
+ {
+  "id": "C2-25",
+  "module": "level-2",
+  "title": "Kerentanan dependency"
+ },
+ {
+  "id": "C2-26",
+  "module": "level-2",
+  "title": "Hak akses basis data",
+  "evidence": "GRANT\\s|DB_USERNAME|CREATE USER"
+ },
+ {
+  "id": "C2-27",
+  "module": "level-2",
+  "title": "Audit trail",
+  "evidence": "activity_?log|audit_?log|LogsActivity"
+ },
+ {
+  "id": "C2-28",
+  "module": "level-2",
+  "title": "Security logging",
+  "evidence": "Log::|error_log|logging\\."
+ },
+ {
+  "id": "C2-29",
+  "module": "level-2",
+  "title": "Enkripsi data",
+  "evidence": "Crypt::|encrypted|openssl_encrypt|Fernet"
+ },
+ {
+  "id": "C2-30",
+  "module": "level-2",
+  "title": "Privasi data",
+  "evidence": "\\bnik\\b|tanggal_lahir|no_hp|alamat"
+ },
+ {
+  "id": "C2-31",
+  "module": "level-2",
+  "title": "Keamanan cadangan",
+  "evidence": "mysqldump|backup"
+ },
+ {
+  "id": "C2-32",
+  "module": "level-2",
+  "title": "Siklus hidup akun",
+  "evidence": "is_active|status_akun|softDeletes|deactivate"
+ },
+ {
+  "id": "C2-33",
+  "module": "level-2",
+  "title": "Kontrol akses",
+  "evidence": "middleware\\(|@login_required|abort_if"
+ },
+ {
+  "id": "C2-34",
+  "module": "level-2",
+  "title": "Retensi data",
+  "evidence": "retention|retensi|prune"
+ },
+ {
+  "id": "C2-35",
+  "module": "level-2",
+  "title": "Penanganan galat",
+  "evidence": "catch\\s*\\(|except\\s+\\w+|report\\("
+ },
+ {
+  "id": "C-GPS-01",
+  "module": "gps",
+  "title": "Validasi koordinat",
+  "tech": [
+   "gps"
+  ],
+  "evidence": "latitude|\\blat\\b"
+ },
+ {
+  "id": "C-GPS-02",
+  "module": "gps",
+  "title": "Validasi polygon area",
+  "tech": [
+   "gps"
+  ],
+  "evidence": "polygon|geofence"
+ },
+ {
+  "id": "C-GPS-03",
+  "module": "gps",
+  "title": "Validasi lokasi di sisi server",
+  "tech": [
+   "gps"
+  ],
+  "evidence": "haversine|polygon|ST_Contains"
+ },
+ {
+  "id": "C-GPS-04",
+  "module": "gps",
+  "title": "Validasi akurasi GPS",
+  "tech": [
+   "gps"
+  ],
+  "evidence": "accuracy|akurasi"
+ },
+ {
+  "id": "C-GPS-05",
+  "module": "gps",
+  "title": "Konsistensi lokasi dan waktu",
+  "tech": [
+   "gps"
+  ],
+  "evidence": "mock|speed|kecepatan|fake_?gps"
+ },
+ {
+  "id": "C-GPS-06",
+  "module": "gps",
+  "title": "Pengelolaan riwayat lokasi",
+  "tech": [
+   "gps"
+  ],
+  "evidence": "location_?(log|history)|riwayat_?lokasi"
+ },
+ {
+  "id": "C-GPS-07",
+  "module": "gps",
+  "title": "Perlindungan data geolokasi",
+  "tech": [
+   "gps"
+  ],
+  "evidence": "latitude|longitude"
+ },
+ {
+  "id": "C-GPS-08",
+  "module": "gps",
+  "title": "Pembatasan akses data lokasi",
+  "tech": [
+   "gps"
+  ],
+  "evidence": "latitude|lokasi"
+ },
+ {
+  "id": "C-CAM-01",
+  "module": "camera",
+  "title": "Penggunaan kamera langsung",
+  "tech": [
+   "camera"
+  ],
+  "evidence": "getUserMedia|MediaRecorder"
+ },
+ {
+  "id": "C-CAM-02",
+  "module": "camera",
+  "title": "Integritas rekaman video",
+  "tech": [
+   "camera"
+  ],
+  "evidence": "hash_file|sha256|checksum"
+ },
+ {
+  "id": "C-CAM-03",
+  "module": "camera",
+  "title": "Validasi metadata video",
+  "tech": [
+   "camera"
+  ],
+  "evidence": "ffprobe|duration|exif"
+ },
+ {
+  "id": "C-CAM-04",
+  "module": "camera",
+  "title": "Validasi waktu perekaman",
+  "tech": [
+   "camera"
+  ],
+  "evidence": "recorded_at|captured_at|challenge"
+ },
+ {
+  "id": "C-CAM-05",
+  "module": "camera",
+  "title": "Perlindungan penyimpanan video",
+  "tech": [
+   "camera"
+  ],
+  "evidence": "Storage::|->store|move_uploaded_file"
+ },
+ {
+  "id": "C-CAM-06",
+  "module": "camera",
+  "title": "Pembatasan akses rekaman",
+  "tech": [
+   "camera"
+  ],
+  "evidence": "streamDownload|temporaryUrl|response\\(\\)->file"
+ },
+ {
+  "id": "C-CAM-07",
+  "module": "camera",
+  "title": "Validasi format video",
+  "tech": [
+   "camera"
+  ],
+  "evidence": "mimetypes?:|video/"
+ },
+ {
+  "id": "C-CAM-08",
+  "module": "camera",
+  "title": "Masa retensi",
+  "tech": [
+   "camera"
+  ],
+  "evidence": "retention|retensi|prune"
+ },
+ {
+  "id": "C-CAM-09",
+  "module": "camera",
+  "title": "Perlindungan data biometrik",
+  "tech": [
+   "camera"
+  ],
+  "evidence": "descriptor|embedding|encrypted"
+ },
+ {
+  "id": "C-CAM-10",
+  "module": "camera",
+  "title": "Deteksi manipulasi",
+  "tech": [
+   "camera"
+  ],
+  "evidence": "liveness|spoof|deepfake"
+ },
+ {
+  "id": "C-ATT-01",
+  "module": "attendance",
+  "title": "Validasi identitas pegawai",
+  "tech": [
+   "attendance"
+  ],
+  "evidence": "auth\\(\\)->id|Auth::id|user\\(\\)->id|\\$_SESSION"
+ },
+ {
+  "id": "C-ATT-02",
+  "module": "attendance",
+  "title": "Validasi waktu absensi",
+  "tech": [
+   "attendance"
+  ],
+  "evidence": "now\\(\\)|Carbon::|NOW\\(\\)"
+ },
+ {
+  "id": "C-ATT-03",
+  "module": "attendance",
+  "title": "Validasi absensi masuk dan pulang",
+  "tech": [
+   "attendance"
+  ],
+  "evidence": "check_?out|jam_pulang|clock_out"
+ },
+ {
+  "id": "C-ATT-04",
+  "module": "attendance",
+  "title": "Pencegahan duplikasi absensi",
+  "tech": [
+   "attendance"
+  ],
+  "evidence": "unique|firstOrCreate|whereDate"
+ },
+ {
+  "id": "C-ATT-05",
+  "module": "attendance",
+  "title": "Integritas data kehadiran",
+  "tech": [
+   "attendance"
+  ],
+  "evidence": "transaction\\(|foreign"
+ },
+ {
+  "id": "C-ATT-06",
+  "module": "attendance",
+  "title": "Validasi absensi di sisi server",
+  "tech": [
+   "attendance"
+  ],
+  "evidence": "absensi|attendance"
+ },
+ {
+  "id": "C-ATT-07",
+  "module": "attendance",
+  "title": "Pengamanan perubahan data",
+  "tech": [
+   "attendance"
+  ],
+  "evidence": "function\\s+(update|edit|koreksi)"
+ },
+ {
+  "id": "C-ATT-08",
+  "module": "attendance",
+  "title": "Pengamanan persetujuan atasan",
+  "tech": [
+   "attendance"
+  ],
+  "evidence": "approve|setujui|persetujuan"
+ },
+ {
+  "id": "C-ATT-09",
+  "module": "attendance",
+  "title": "Audit trail perubahan absensi",
+  "tech": [
+   "attendance"
+  ],
+  "evidence": "audit|activity"
+ },
+ {
+  "id": "C-ACC-01",
+  "module": "authorization",
+  "title": "Hak akses Super Admin",
+  "tech": [
+   "attendance"
+  ],
+  "evidence": "super_?admin"
+ },
+ {
+  "id": "C-ACC-02",
+  "module": "authorization",
+  "title": "Hak akses Administrator",
+  "tech": [
+   "attendance"
+  ],
+  "evidence": "\\badmin\\b"
+ },
+ {
+  "id": "C-ACC-03",
+  "module": "authorization",
+  "title": "Hak akses Kepala instansi",
+  "tech": [
+   "attendance"
+  ],
+  "evidence": "kepala|\\bhead\\b"
+ },
+ {
+  "id": "C-ACC-04",
+  "module": "authorization",
+  "title": "Hak akses Atasan langsung",
+  "tech": [
+   "attendance"
+  ],
+  "evidence": "atasan|supervisor|manager"
+ },
+ {
+  "id": "C-ACC-05",
+  "module": "authorization",
+  "title": "Hak akses Pegawai",
+  "tech": [
+   "attendance"
+  ],
+  "evidence": "pegawai|employee|karyawan"
+ },
+ {
+  "id": "C-ACC-06",
+  "module": "authorization",
+  "title": "Hak akses Operator",
+  "tech": [
+   "attendance"
+  ],
+  "evidence": "operator"
+ },
+ {
+  "id": "C-ACC-07",
+  "module": "authorization",
+  "title": "Pegawai hanya melihat datanya sendiri",
+  "tech": [
+   "attendance"
+  ],
+  "evidence": "auth\\(\\)->id|Auth::id|\\$_SESSION\\['user"
+ },
+ {
+  "id": "C-ACC-08",
+  "module": "authorization",
+  "title": "Atasan hanya melihat bawahannya",
+  "tech": [
+   "attendance"
+  ],
+  "evidence": "atasan_id|supervisor_id|subordinate|bawahan"
+ },
+ {
+  "id": "C-PRIV-01",
+  "module": "privacy",
+  "title": "Perlindungan identitas pegawai",
+  "tech": [
+   "gps",
+   "camera",
+   "biometric",
+   "attendance"
+  ],
+  "evidence": "\\bnip\\b|\\bnik\\b"
+ },
+ {
+  "id": "C-PRIV-02",
+  "module": "privacy",
+  "title": "Perlindungan data lokasi",
+  "tech": [
+   "gps",
+   "camera",
+   "biometric",
+   "attendance"
+  ],
+  "evidence": "latitude"
+ },
+ {
+  "id": "C-PRIV-03",
+  "module": "privacy",
+  "title": "Perlindungan video",
+  "tech": [
+   "gps",
+   "camera",
+   "biometric",
+   "attendance"
+  ],
+  "evidence": "video|rekaman"
+ },
+ {
+  "id": "C-PRIV-04",
+  "module": "privacy",
+  "title": "Perlindungan data biometrik",
+  "tech": [
+   "gps",
+   "camera",
+   "biometric",
+   "attendance"
+  ],
+  "evidence": "descriptor|embedding|face_"
+ },
+ {
+  "id": "C-PRIV-05",
+  "module": "privacy",
+  "title": "Persetujuan dan dasar pemrosesan",
+  "tech": [
+   "gps",
+   "camera",
+   "biometric",
+   "attendance"
+  ],
+  "evidence": "consent|persetujuan"
+ },
+ {
+  "id": "C-PRIV-06",
+  "module": "privacy",
+  "title": "Kebijakan retensi",
+  "tech": [
+   "gps",
+   "camera",
+   "biometric",
+   "attendance"
+  ],
+  "evidence": "retention|retensi"
+ },
+ {
+  "id": "C-PRIV-07",
+  "module": "privacy",
+  "title": "Penghapusan data",
+  "tech": [
+   "gps",
+   "camera",
+   "biometric",
+   "attendance"
+  ],
+  "evidence": "forceDelete|Storage::delete|unlink\\("
+ },
+ {
+  "id": "C-PRIV-08",
+  "module": "privacy",
+  "title": "Pembatasan akses",
+  "tech": [
+   "gps",
+   "camera",
+   "biometric",
+   "attendance"
+  ],
+  "evidence": "middleware|authorize"
+ },
+ {
+  "id": "C-PRIV-09",
+  "module": "privacy",
+  "title": "Pencatatan akses data sensitif",
+  "tech": [
+   "gps",
+   "camera",
+   "biometric",
+   "attendance"
+  ],
+  "evidence": "access_?log|log_?akses|audit"
+ }
+]

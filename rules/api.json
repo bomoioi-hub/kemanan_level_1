@@ -1,0 +1,84 @@
+[
+ {
+  "id": "API-CORS-ANY",
+  "control": "C2-21",
+  "module": "api",
+  "level": 2,
+  "title": "CORS mengizinkan semua asal",
+  "likelihood": 3,
+  "impact": 3,
+  "confidence": "medium",
+  "pattern": "Access-Control-Allow-Origin['\\\"]?\\s*[:,]\\s*['\\\"]?\\s*\\*|['\\\"]allowed_origins['\\\"]\\s*=>\\s*\\[\\s*['\\\"]\\*|allow_origins\\s*=\\s*\\[\\s*['\\\"]\\*|\\bcors\\(\\s*\\)|\\bCORS\\(\\s*app\\s*\\)|origin\\s*:\\s*['\\\"]\\*['\\\"]",
+  "cwe": "CWE-942",
+  "owasp": "A02:2025",
+  "description": "Situs mana pun dapat memanggil API ini dari peramban.",
+  "effect": "Data API terbaca situs lain, terutama bila kredensial ikut dikirim.",
+  "recommendation": "Daftarkan asal yang sah secara eksplisit.",
+  "fix": "cors",
+  "ext": [
+   "php",
+   "py",
+   "js",
+   "ts",
+   "mjs",
+   "cjs",
+   "conf"
+  ],
+  "files": [
+   ".htaccess"
+  ]
+ },
+ {
+  "id": "API-WRITE-NOAUTH",
+  "control": "C2-18",
+  "module": "api",
+  "level": 2,
+  "title": "Rute tulis API tanpa middleware autentikasi",
+  "likelihood": 3,
+  "impact": 4,
+  "confidence": "low",
+  "pattern": "Route::(post|put|patch|delete|apiResource|resource)\\s*\\(",
+  "cwe": "CWE-306",
+  "owasp": "A01:2025",
+  "description": "routes/api.php tidak menyebut middleware auth sama sekali.",
+  "effect": "Pihak anonim dapat mengubah data.",
+  "recommendation": "Kelompokkan rute dengan middleware auth:sanctum atau setara.",
+  "fix": "api-auth",
+  "files": [
+   "routes/api.php"
+  ],
+  "unless_file": "auth[:'\\\"]|sanctum|jwt|passport",
+  "unless": "login|register|webhook",
+  "once": true
+ },
+ {
+  "id": "API-NODE-NOAUTH",
+  "control": "C2-18",
+  "module": "api",
+  "level": 2,
+  "title": "Rute tulis Express tanpa middleware",
+  "likelihood": 3,
+  "impact": 4,
+  "confidence": "low",
+  "pattern": "\\b(app|router)\\.(post|put|patch|delete)\\s*\\(\\s*['\\\"`][^'\\\"`]+['\\\"`]\\s*,\\s*(async\\s*)?(\\(|function|\\w+\\s*=>)",
+  "cwe": "CWE-306",
+  "owasp": "A01:2025",
+  "description": "Rute langsung menuju handler dan berkas tidak menyebut autentikasi.",
+  "effect": "Pihak anonim dapat mengubah data.",
+  "recommendation": "Pasang middleware autentikasi sebelum handler.",
+  "fix": "api-auth",
+  "ext": [
+   "js",
+   "jsx",
+   "ts",
+   "tsx",
+   "vue",
+   "mjs",
+   "cjs"
+  ],
+  "unless_file": "auth|jwt|passport|session",
+  "unless": "login|register|webhook",
+  "flags": "i",
+  "once": true
+ }
+]

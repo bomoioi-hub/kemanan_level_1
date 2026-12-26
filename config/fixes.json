@@ -1,0 +1,275 @@
+{
+ "debug-off": {
+  "cause": "Mode pengembangan terbawa ke lingkungan yang dapat diakses orang lain.",
+  "after": ".env produksi:\nAPP_ENV=production\nAPP_DEBUG=false\n\n# config/app.php\n'debug' => (bool) env('APP_DEBUG', false),\n\n# Python\nDEBUG = os.getenv('APP_DEBUG', '0') == '1'",
+  "change_impact": "Pengunjung melihat halaman galat umum.",
+  "regression": "Rendah. Pastikan log server aktif agar galat tetap dapat ditelusuri.",
+  "test": "public function test_debug_mati(): void {\n    $this->app['config']->set('app.debug', (bool) env('APP_DEBUG', false));\n    $this->get('/halaman-tidak-ada')->assertStatus(404)->assertDontSee('Stack trace');\n}"
+ },
+ "error-generic": {
+  "cause": "Pesan pengecualian diteruskan ke respons.",
+  "after": "catch (Throwable $e) {\n    error_log($e->getMessage());\n    http_response_code(500);\n    echo 'Terjadi kesalahan. Silakan coba lagi.';\n}",
+  "change_impact": "Klien menerima pesan umum, detail hanya di log.",
+  "regression": "Rendah. Periksa klien yang mengurai isi pesan galat.",
+  "test": "Picu galat buatan, pastikan respons 500 tidak memuat 'SQLSTATE', path berkas, atau 'Stack trace'."
+ },
+ "remove": {
+  "cause": "Alat bantu diagnosis tertinggal di kode.",
+  "after": "// Hapus pemanggilan atau berkas diagnosis dari kode rilis.",
+  "change_impact": "Halaman diagnosis tidak lagi tersedia.",
+  "regression": "Sangat rendah.",
+  "test": "Permintaan ke URL lama harus menghasilkan 404."
+ },
+ "server-hardening": {
+  "cause": "Konfigurasi bawaan server belum diperketat.",
+  "after": "# Apache\nServerTokens Prod\nServerSignature Off\nOptions -Indexes\n<Directory \"C:/xampp/phpMyAdmin\">\n    Require local\n</Directory>\n\n# php.ini\nexpose_php = Off",
+  "change_impact": "Versi dan daftar isi direktori tidak lagi tampil.",
+  "regression": "Rendah. Muat ulang Apache dan periksa halaman statis.",
+  "test": "Buka direktori tanpa index: harus 403. Header Server tidak memuat nomor versi."
+ },
+ "cookie-flags": {
+  "cause": "Cookie dibuat tanpa atribut pelindung.",
+  "after": "setcookie('nama', $nilai, [\n    'expires' => time() + 3600, 'path' => '/',\n    'secure' => true, 'httponly' => true, 'samesite' => 'Lax',\n]);\n\n# Laravel .env produksi (HTTPS)\nSESSION_SECURE_COOKIE=true",
+  "change_impact": "Cookie hanya terkirim lewat HTTPS dan tidak terbaca JavaScript.",
+  "regression": "Sedang. Secure=true membuat login gagal pada HTTP biasa, termasuk XAMPP tanpa HTTPS.",
+  "test": "Periksa header Set-Cookie memuat HttpOnly, Secure, dan SameSite."
+ },
+ "log-mask": {
+  "cause": "Objek permintaan dicatat utuh.",
+  "after": "Log::info('Absensi diterima', ['user_id' => auth()->id()]);",
+  "change_impact": "Log tidak lagi memuat data pribadi.",
+  "regression": "Rendah. Bersihkan juga log lama.",
+  "test": "Kirim permintaan berisi kata sandi uji, pastikan nilainya tidak ada di storage/logs."
+ },
+ "sql-param": {
+  "cause": "Nilai digabung ke teks SQL sehingga data dapat dibaca sebagai perintah.",
+  "after": "// PHP native\n$stmt = $pdo->prepare('SELECT * FROM users WHERE email = ?');\n$stmt->execute([$email]);\n\n// Laravel\nDB::select('SELECT * FROM users WHERE email = ?', [$email]);\n\n# Python\ncur.execute('SELECT * FROM users WHERE email = %s', (email,))\n\n// Node.js\ndb.query('SELECT * FROM users WHERE email = ?', [email]);",
+  "change_impact": "Nilai dikirim terpisah dari perintah SQL.",
+  "regression": "Rendah. Nama kolom dan ORDER BY tidak dapat diparameterkan, gunakan daftar putih.",
+  "test": "public function test_input_kutip_aman(): void {\n    $this->get('/cari?q=' . urlencode(\"O'Brien\"))->assertOk();\n}"
+ },
+ "escape-output": {
+  "cause": "Data dicetak sebagai HTML, bukan teks.",
+  "after": "<?= htmlspecialchars($nama, ENT_QUOTES, 'UTF-8') ?>\n{{ $nama }}                      {{-- Blade --}}\nel.textContent = nama;           // JavaScript",
+  "change_impact": "Tag HTML tampil sebagai teks biasa.",
+  "regression": "Sedang bila kolom memang berisi HTML dari editor. Pakai sanitasi, bukan escaping.",
+  "test": "Simpan nilai '<b>uji</b>', pastikan HTML hasil memuat '&lt;b&gt;'."
+ },
+ "no-shell": {
+  "cause": "Teks dinamis dijalankan sebagai perintah atau kode.",
+  "after": "// PHP\n$aman = escapeshellarg($berkas);\n\n# Python\nsubprocess.run(['ffprobe', '-v', 'error', berkas], check=True, timeout=30)\n\n// Node.js\nexecFile('ffprobe', ['-v', 'error', berkas]);",
+  "change_impact": "Argumen tidak lagi ditafsirkan shell.",
+  "regression": "Sedang. Pipa dan wildcard shell perlu ditulis ulang.",
+  "test": "Gunakan nama berkas 'uji; echo x', pastikan diperlakukan sebagai satu nama berkas."
+ },
+ "allowlist": {
+  "cause": "Pilihan dari luar dipakai langsung.",
+  "after": "$halaman = ['beranda' => 'beranda.php', 'profil' => 'profil.php'];\nrequire __DIR__ . '/halaman/' . ($halaman[$_GET['p'] ?? ''] ?? 'beranda.php');",
+  "change_impact": "Hanya pilihan terdaftar yang diterima.",
+  "regression": "Rendah. Daftarkan semua pilihan yang sah.",
+  "test": "Nilai di luar daftar harus kembali ke pilihan bawaan."
+ },
+ "safe-deser": {
+  "cause": "Format serialisasi dapat memuat objek aktif.",
+  "after": "$data = json_decode($masukan, true, 32, JSON_THROW_ON_ERROR);\n\n# Python\ndata = yaml.safe_load(teks)",
+  "change_impact": "Hanya data sederhana yang diterima.",
+  "regression": "Sedang. Data lama perlu dimigrasikan.",
+  "test": "Data tersimpan lama harus tetap terbaca setelah migrasi."
+ },
+ "password-hash": {
+  "cause": "Hash cepat tidak dirancang untuk kata sandi.",
+  "after": "$hash = password_hash($sandi, PASSWORD_DEFAULT);\nif (password_verify($sandi, $hash)) { /* masuk */ }",
+  "change_impact": "Hash baru memakai salt dan biaya komputasi.",
+  "regression": "Tinggi. Akun lama perlu migrasi: verifikasi hash lama saat login, lalu simpan hash baru. Kolom minimal 255 karakter.",
+  "test": "$h = password_hash('uji', PASSWORD_DEFAULT);\nassert(password_verify('uji', $h) && !password_verify('salah', $h));"
+ },
+ "session-regen": {
+  "cause": "ID sesi sebelum login tetap berlaku.",
+  "after": "if (password_verify($sandi, $user['password'])) {\n    session_regenerate_id(true);\n    $_SESSION['user_id'] = $user['id'];\n}",
+  "change_impact": "ID sesi berganti saat login.",
+  "regression": "Rendah.",
+  "test": "Bandingkan session_id() sebelum dan sesudah login: harus berbeda."
+ },
+ "env-secret": {
+  "cause": "Rahasia disimpan bersama kode.",
+  "after": "// .env (tidak masuk Git)\nLAYANAN_API_KEY=isi-di-server\n\n// kode\n$kunci = env('LAYANAN_API_KEY');  // Laravel: baca lewat config()",
+  "change_impact": "Rahasia dapat diganti tanpa mengubah kode.",
+  "regression": "Sedang. Nilai lama harus dicabut di penyedia karena tetap ada di riwayat Git.",
+  "test": "Aplikasi harus gagal dengan pesan jelas bila variabel kosong."
+ },
+ "jwt-verify": {
+  "cause": "Token diterima tanpa pemeriksaan tanda tangan.",
+  "after": "payload = jwt.decode(token, KUNCI, algorithms=['HS256'])",
+  "change_impact": "Token palsu ditolak.",
+  "regression": "Sedang. Token lama yang tidak sah akan ditolak.",
+  "test": "Ubah satu karakter pada token, permintaan harus menghasilkan 401."
+ },
+ "rate-limit": {
+  "cause": "Login dapat dicoba tanpa batas.",
+  "after": "Route::post('/login', [LoginController::class, 'store'])->middleware('throttle:5,1');",
+  "change_impact": "Percobaan berlebih menghasilkan 429.",
+  "regression": "Sedang. Pengguna di balik satu IP kantor berbagi batas; gabungkan kunci akun dan IP.",
+  "test": "for ($i = 0; $i < 5; $i++) $this->post('/login', ['email' => 'a@contoh.test', 'password' => 'x']);\n$this->post('/login', ['email' => 'a@contoh.test', 'password' => 'x'])->assertStatus(429);"
+ },
+ "authorize": {
+  "cause": "Server tidak mencocokkan data dengan hak pengguna.",
+  "after": "$absensi = Absensi::findOrFail($id);\n$this->authorize('view', $absensi);\n\n// AbsensiPolicy\npublic function view(User $u, Absensi $a): bool {\n    return $a->user_id === $u->id || $a->user->atasan_id === $u->id;\n}",
+  "change_impact": "Akses di luar kewenangan menghasilkan 403.",
+  "regression": "Sedang. Uji setiap role agar akses sah tidak ikut tertolak.",
+  "test": "$this->actingAs($pegawaiA)->get(\"/absensi/{$absensiB->id}\")->assertForbidden();"
+ },
+ "validated": {
+  "cause": "Seluruh isi request diteruskan ke model.",
+  "after": "$data = $request->validate(['nama' => 'required|string|max:100']);\nPegawai::create($data);\n\n// model\nprotected $fillable = ['nama'];",
+  "change_impact": "Kolom di luar daftar diabaikan.",
+  "regression": "Sedang. Kolom yang lupa didaftarkan tidak tersimpan.",
+  "test": "Kirim kolom role=admin, pastikan role pengguna tidak berubah."
+ },
+ "csrf": {
+  "cause": "Permintaan tidak dibuktikan berasal dari aplikasi sendiri.",
+  "after": "<form method=\"post\">@csrf ...</form>\n\n// PHP native\n$_SESSION['csrf'] ??= bin2hex(random_bytes(32));\nif (!hash_equals($_SESSION['csrf'], $_POST['csrf'] ?? '')) { http_response_code(419); exit; }",
+  "change_impact": "Form tanpa token ditolak.",
+  "regression": "Sedang. Semua form dan AJAX harus mengirim token.",
+  "test": "POST tanpa token harus menghasilkan 419 atau 403."
+ },
+ "cors": {
+  "cause": "Semua asal diizinkan.",
+  "after": "'allowed_origins' => [env('FRONTEND_URL')],",
+  "change_impact": "Hanya frontend terdaftar yang dapat membaca respons.",
+  "regression": "Sedang. Daftarkan semua domain sah termasuk staging.",
+  "test": "Header Origin asing tidak boleh menghasilkan Access-Control-Allow-Origin."
+ },
+ "api-auth": {
+  "cause": "Rute tidak dikelompokkan di bawah autentikasi.",
+  "after": "Route::middleware('auth:sanctum')->group(function () {\n    Route::post('/absensi', [AbsensiController::class, 'store']);\n});",
+  "change_impact": "Permintaan anonim menghasilkan 401.",
+  "regression": "Sedang. Klien harus mengirim token.",
+  "test": "$this->postJson('/api/absensi', [])->assertUnauthorized();"
+ },
+ "db-user": {
+  "cause": "Akun bawaan XAMPP dipakai aplikasi.",
+  "after": "CREATE USER 'app'@'localhost' IDENTIFIED BY '<sandi-kuat>';\nGRANT SELECT, INSERT, UPDATE, DELETE ON nama_db.* TO 'app'@'localhost';",
+  "change_impact": "Aplikasi berjalan dengan hak minimum.",
+  "regression": "Sedang. Migrasi memerlukan akun lain yang berhak ALTER.",
+  "test": "Dengan akun app, DROP TABLE harus ditolak."
+ },
+ "tls-verify": {
+  "cause": "Pemeriksaan sertifikat dimatikan untuk melewati galat.",
+  "after": "curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);\ncurl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);\n; php.ini XAMPP\ncurl.cainfo = \"C:\\xampp\\apache\\bin\\curl-ca-bundle.crt\"",
+  "change_impact": "Sertifikat tidak sah ditolak.",
+  "regression": "Sedang. Layanan bersertifikat self-signed perlu CA sendiri.",
+  "test": "Sambungan ke host uji bersertifikat tidak sah harus gagal."
+ },
+ "upload-safe": {
+  "cause": "Jenis dan nama berkas dipercaya dari klien.",
+  "after": "$request->validate(['video' => 'required|file|mimetypes:video/mp4,video/webm|max:20480']);\n$path = $request->file('video')->store('rekaman', 'local'); // nama acak, disk privat\n\n// PHP native\n$mime = (new finfo(FILEINFO_MIME_TYPE))->file($_FILES['foto']['tmp_name']);\n$ext = ['image/jpeg' => 'jpg', 'image/png' => 'png'][$mime] ?? exit('Jenis berkas ditolak');\nmove_uploaded_file($_FILES['foto']['tmp_name'], $dirPrivat . '/' . bin2hex(random_bytes(16)) . \".$ext\");",
+  "change_impact": "Berkas di luar daftar ditolak dan nama asli tidak dipakai.",
+  "regression": "Sedang. Uji format keluaran kamera tiap peramban (WebM dan MP4).",
+  "test": "Unggah berkas teks bernama uji.jpg, harus ditolak."
+ },
+ "gps-server": {
+  "cause": "Keputusan lokasi dibuat di perangkat pengguna.",
+  "after": "function titikDalamPolygon(float $lat, float $lng, array $poly): bool {\n    $dalam = false;\n    for ($i = 0, $j = count($poly) - 1; $i < count($poly); $j = $i++) {\n        [$yi, $xi] = $poly[$i]; [$yj, $xj] = $poly[$j];\n        if (($yi > $lat) !== ($yj > $lat)\n            && $lng < ($xj - $xi) * ($lat - $yi) / ($yj - $yi) + $xi) $dalam = !$dalam;\n    }\n    return $dalam;\n}\nif ($akurasi > 100) { /* tandai untuk ditinjau */ }",
+  "change_impact": "Server memutuskan status area. Koordinat tiruan tetap mungkin, jadi gabungkan dengan bukti lain.",
+  "regression": "Sedang. Ambang akurasi terlalu ketat menolak pegawai di dalam gedung.",
+  "test": "$p = [[0,0],[0,10],[10,10],[10,0]];\nassert(titikDalamPolygon(5, 5, $p) === true);\nassert(titikDalamPolygon(15, 5, $p) === false);"
+ },
+ "gps-range": {
+  "cause": "Rentang koordinat tidak dibatasi.",
+  "after": "'latitude'  => 'required|numeric|between:-90,90',\n'longitude' => 'required|numeric|between:-180,180',\n'accuracy'  => 'required|numeric|min:0',",
+  "change_impact": "Koordinat mustahil ditolak dengan 422.",
+  "regression": "Rendah.",
+  "test": "$this->postJson('/api/absensi', ['latitude' => 999, 'longitude' => 0])->assertStatus(422);"
+ },
+ "gps-post": {
+  "cause": "Koordinat ditempatkan pada query string.",
+  "after": "fetch('/absensi', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ latitude, longitude }) });",
+  "change_impact": "Koordinat tidak tercatat di log akses.",
+  "regression": "Rendah. Rute perlu menerima POST dan CSRF.",
+  "test": "Log akses server tidak boleh memuat 'latitude='."
+ },
+ "cam-live": {
+  "cause": "Input berkas menerima media lama.",
+  "after": "const stream = await navigator.mediaDevices.getUserMedia({ video: true });\n// server memberi challenge sekali pakai (mis. 'kedip dua kali') yang kedaluwarsa dalam 60 detik",
+  "change_impact": "Rekaman terikat pada challenge dari server.",
+  "regression": "Sedang. getUserMedia memerlukan HTTPS atau localhost.",
+  "test": "Kirim ulang rekaman dengan challenge lama, harus ditolak."
+ },
+ "private-store": {
+  "cause": "Media sensitif diletakkan di folder publik.",
+  "after": "$path = $request->file('video')->store('rekaman', 'local');\n\npublic function tampil(Absensi $absensi) {\n    $this->authorize('view', $absensi);\n    return Storage::disk('local')->response($absensi->video_path);\n}",
+  "change_impact": "Rekaman hanya terbuka lewat rute berotorisasi.",
+  "regression": "Sedang. Tautan lama /storage/... berhenti bekerja; pindahkan berkas lama.",
+  "test": "Akses URL rekaman tanpa login harus dialihkan atau 403."
+ },
+ "retention": {
+  "cause": "Masa simpan belum ditentukan.",
+  "after": "// model\nuse Prunable;\npublic function prunable() { return static::where('created_at', '<', now()->subDays(90)); }\n\n// penjadwalan\nSchedule::command('model:prune')->daily();",
+  "change_impact": "Rekaman lama terhapus otomatis (hapus juga berkas di pruning()).",
+  "regression": "Tinggi. Penghapusan permanen; tetapkan masa simpan bersama pihak yang berwenang.",
+  "test": "Buat data berumur 91 hari, jalankan model:prune, pastikan data dan berkas hilang."
+ },
+ "server-time": {
+  "cause": "Jam perangkat dijadikan acuan.",
+  "after": "$absensi->jam_masuk = now(); // waktu server\n$selisih = abs(now()->diffInSeconds($waktuKlien)); // hanya penanda",
+  "change_impact": "Waktu resmi berasal dari server.",
+  "regression": "Rendah. Pastikan zona waktu Asia/Jakarta dan NTP aktif.",
+  "test": "Kirim jam 06:00 palsu, nilai tersimpan harus sama dengan waktu server."
+ },
+ "unique-index": {
+  "cause": "Basis data mengizinkan catatan ganda.",
+  "after": "$table->unique(['user_id', 'tanggal', 'jenis']);",
+  "change_impact": "Catatan kedua ditolak basis data, termasuk saat klik ganda.",
+  "regression": "Sedang. Bersihkan duplikat lama sebelum migrasi.",
+  "test": "Kirim absensi masuk dua kali, jumlah baris harus tetap satu."
+ },
+ "audit-trail": {
+  "cause": "Perubahan data tidak dicatat.",
+  "after": "AuditLog::create([\n    'user_id' => auth()->id(), 'aksi' => 'koreksi_absensi',\n    'objek_id' => $absensi->id, 'lama' => $lama, 'baru' => $absensi->getChanges(),\n]);",
+  "change_impact": "Setiap koreksi dapat ditelusuri.",
+  "regression": "Rendah. Jangan catat data biometrik ke log.",
+  "test": "Ubah jam masuk, pastikan satu baris audit berisi nilai lama dan baru."
+ },
+ "encrypt-cast": {
+  "cause": "Data biometrik disimpan sebagai teks biasa.",
+  "after": "protected function casts(): array {\n    return ['face_descriptor' => 'encrypted:array'];\n}",
+  "change_impact": "Nilai di basis data terenkripsi dengan APP_KEY.",
+  "regression": "Tinggi. Data lama harus dimigrasikan, kolom bertipe text, dan APP_KEY wajib dicadangkan.",
+  "test": "Baca langsung lewat DB::table, nilainya tidak boleh berupa array angka."
+ },
+ "consent": {
+  "cause": "Dasar pemrosesan belum dicatat.",
+  "after": "$table->timestamp('persetujuan_at')->nullable();\n$table->string('versi_kebijakan', 20)->nullable();",
+  "change_impact": "Persetujuan dan versinya dapat dibuktikan.",
+  "regression": "Rendah. Isi kebijakan perlu ditinjau pihak hukum.",
+  "test": "Pengguna tanpa persetujuan harus diarahkan ke halaman kebijakan."
+ },
+ "headers": {
+  "cause": "Respons tidak memuat header pelindung.",
+  "after": "$response->headers->set('X-Content-Type-Options', 'nosniff');\n$response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');\n$response->headers->set('Permissions-Policy', 'camera=(self), geolocation=(self)');\n$response->headers->set('Content-Security-Policy-Report-Only', \"default-src 'self'\");",
+  "change_impact": "Peramban menerapkan pembatasan tambahan.",
+  "regression": "Sedang untuk CSP. Mulai dari Report-Only agar skrip inline tidak langsung terblokir.",
+  "test": "$this->get('/')->assertHeader('X-Content-Type-Options', 'nosniff');"
+ },
+ "docker": {
+  "cause": "Citra atau kontainer memakai hak dan versi bawaan.",
+  "after": "FROM php:8.3-apache\nRUN chown -R www-data:www-data /var/www/html\nUSER www-data",
+  "change_impact": "Kontainer berjalan dengan hak lebih kecil.",
+  "regression": "Sedang. Port di bawah 1024 dan izin tulis perlu disesuaikan.",
+  "test": "docker run --rm <citra> id  (tidak boleh uid=0)"
+ },
+ "lockfile": {
+  "cause": "Versi dependency tidak dikunci.",
+  "after": "composer install && git add composer.lock\nnpm install && git add package-lock.json\n# lalu periksa: composer audit / npm audit",
+  "change_impact": "Setiap pemasangan memakai versi yang sama.",
+  "regression": "Rendah.",
+  "test": "composer install --dry-run tidak boleh mengubah versi paket."
+ },
+ "mobile": {
+  "cause": "Konfigurasi rilis memakai nilai pengembangan.",
+  "after": "<application android:allowBackup=\"false\" android:usesCleartextTraffic=\"false\">",
+  "change_impact": "Aplikasi rilis hanya memakai HTTPS.",
+  "regression": "Sedang. Server pengembangan HTTP memerlukan network security config khusus debug.",
+  "test": "Panggilan http:// pada build rilis harus gagal."
+ }
+}

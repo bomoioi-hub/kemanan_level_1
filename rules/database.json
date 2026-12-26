@@ -1,0 +1,146 @@
+[
+ {
+  "id": "PHP-SQLI-INPUT",
+  "control": "C2-12",
+  "module": "database",
+  "level": 2,
+  "title": "SQL Injection: input pengguna langsung di query",
+  "likelihood": 5,
+  "impact": 5,
+  "confidence": "high",
+  "pattern": "(mysqli?_query|pg_query|->(query|exec|multi_query)\\s*\\(|DB::(select|statement|unprepared|raw|insert|update|delete)|\\$(sql|query|q)\\w*\\s*\\.?=).*\\$_(GET|POST|REQUEST|COOKIE)",
+  "cwe": "CWE-89",
+  "owasp": "A05:2025",
+  "description": "Nilai superglobal digabungkan ke string SQL.",
+  "effect": "Penyerang dapat membaca, mengubah, atau menghapus isi basis data.",
+  "recommendation": "Gunakan prepared statement dengan parameter terikat.",
+  "fix": "sql-param",
+  "ext": [
+   "php"
+  ],
+  "unless": "\\(int\\)|intval\\(|real_escape_string|\\bbind",
+  "flags": "i"
+ },
+ {
+  "id": "PHP-SQLI-VAR",
+  "control": "C2-12",
+  "module": "database",
+  "level": 2,
+  "title": "Query SQL dirakit dengan variabel",
+  "likelihood": 2,
+  "impact": 5,
+  "confidence": "medium",
+  "pattern": "\\\"\\s*(SELECT\\s|INSERT\\s+INTO|UPDATE\\s|DELETE\\s+FROM)[^\\\"]*\\$\\{?\\w|['\\\"]\\s*(SELECT\\s|INSERT\\s+INTO|UPDATE\\s|DELETE\\s+FROM).*['\\\"]\\s*\\.\\s*(\\$\\w|trim|strtolower)",
+  "cwe": "CWE-89",
+  "owasp": "A05:2025",
+  "description": "Variabel PHP disisipkan ke string SQL. Asal nilainya perlu ditelusuri.",
+  "effect": "SQL Injection bila variabel berasal dari pengguna.",
+  "recommendation": "Gunakan prepared statement atau Eloquent dengan binding.",
+  "fix": "sql-param",
+  "ext": [
+   "php"
+  ],
+  "unless": "\\(int\\)|intval\\(",
+  "flags": "i",
+  "taint": "boost"
+ },
+ {
+  "id": "PY-SQLI",
+  "control": "C2-12",
+  "module": "database",
+  "level": 2,
+  "title": "Query SQL Python dirakit dengan format string",
+  "likelihood": 2,
+  "impact": 5,
+  "confidence": "medium",
+  "pattern": "\\.(execute|executemany|raw)\\s*\\(\\s*(text\\(\\s*)?(f[\\\"']|[\\\"'].*[\\\"']\\s*(%\\s*[\\w(]|\\+\\s*\\w)|[\\\"'].*[\\\"']\\.format\\()",
+  "cwe": "CWE-89",
+  "owasp": "A05:2025",
+  "description": "Perintah SQL dibentuk dengan f-string, %, + atau format().",
+  "effect": "SQL Injection bila nilai berasal dari pengguna.",
+  "recommendation": "Kirim nilai sebagai parameter kedua execute().",
+  "fix": "sql-param",
+  "ext": [
+   "py"
+  ],
+  "taint": "boost"
+ },
+ {
+  "id": "JS-SQLI",
+  "control": "C2-12",
+  "module": "database",
+  "level": 2,
+  "title": "Query SQL Node.js dirakit dengan string",
+  "likelihood": 2,
+  "impact": 5,
+  "confidence": "medium",
+  "pattern": "(query|execute|raw)\\s*\\(\\s*(`\\s*(SELECT\\s|INSERT\\s+INTO|UPDATE\\s|DELETE\\s+FROM)[^`]*\\$\\{|['\\\"]\\s*(SELECT\\s|INSERT\\s+INTO|UPDATE\\s|DELETE\\s+FROM).*['\\\"]\\s*\\+)",
+  "cwe": "CWE-89",
+  "owasp": "A05:2025",
+  "description": "Template literal atau penggabungan string dipakai pada query.",
+  "effect": "SQL Injection bila nilai berasal dari pengguna.",
+  "recommendation": "Gunakan placeholder dan array parameter.",
+  "fix": "sql-param",
+  "ext": [
+   "js",
+   "jsx",
+   "ts",
+   "tsx",
+   "vue",
+   "mjs",
+   "cjs"
+  ],
+  "flags": "i",
+  "taint": "boost"
+ },
+ {
+  "id": "DB-ROOT-CODE",
+  "control": "C2-26",
+  "module": "database",
+  "level": 2,
+  "title": "Koneksi basis data memakai root tanpa kata sandi",
+  "likelihood": 3,
+  "impact": 4,
+  "confidence": "medium",
+  "pattern": "(mysqli_connect|new\\s+mysqli|new\\s+PDO)\\s*\\(.*['\\\"]root['\\\"]\\s*,\\s*(['\\\"])\\2",
+  "cwe": "CWE-258",
+  "owasp": "A02:2025",
+  "description": "Bawaan XAMPP dipakai di kode aplikasi.",
+  "effect": "Kompromi aplikasi berarti kompromi seluruh basis data.",
+  "recommendation": "Buat akun basis data khusus dengan hak minimum.",
+  "fix": "db-user",
+  "ext": [
+   "php"
+  ],
+  "flags": "i"
+ },
+ {
+  "id": "DB-ROOT-VAR",
+  "control": "C2-26",
+  "module": "database",
+  "level": 2,
+  "title": "Akun basis data root pada konfigurasi",
+  "likelihood": 2,
+  "impact": 4,
+  "confidence": "medium",
+  "pattern": "^\\s*DB_USER(NAME)?\\s*=\\s*[\\\"']?root\\b|\\$(db_?)?(user|username)\\s*=\\s*['\\\"]root['\\\"]|define\\(\\s*['\\\"]DB_USER(NAME)?['\\\"]\\s*,\\s*['\\\"]root['\\\"]",
+  "cwe": "CWE-250",
+  "owasp": "A02:2025",
+  "description": "Wajar di XAMPP lokal, tidak untuk server.",
+  "effect": "SQL Injection kecil dapat menjangkau semua basis data.",
+  "recommendation": "Buat akun khusus dengan hak SELECT, INSERT, UPDATE, DELETE seperlunya.",
+  "fix": "db-user",
+  "ext": [
+   "php"
+  ],
+  "files": [
+   ".env",
+   ".env.*"
+  ],
+  "skip_files": [
+   "*.example",
+   "*.sample"
+  ],
+  "flags": "i"
+ }
+]

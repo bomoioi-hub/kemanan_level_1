@@ -1,0 +1,16 @@
+{
+ "title": "Pegawai dapat membuka rekaman pegawai lain",
+ "module": "camera",
+ "control": "C-CAM-06",
+ "likelihood": 4,
+ "impact": 4,
+ "file": "app/Http/Controllers/RekamanController.php",
+ "line": 21,
+ "evidence": "Rekaman::findOrFail($id) tanpa authorize()",
+ "description": "Pengenal rekaman dari URL dipakai tanpa memeriksa pemilik.",
+ "effect": "Rekaman wajah pegawai lain dapat dilihat.",
+ "recommendation": "Tambahkan RekamanPolicy dan panggil $this->authorize('view', $rekaman).",
+ "status": "WARNING",
+ "refs": ["CWE-639", "OWASP A01:2025"],
+ "fix": "authorize"
+}

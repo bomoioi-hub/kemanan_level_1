@@ -1,0 +1,43 @@
+SECURITY AUDIT RESULT
+
+Application : contoh-absensi
+Framework   : Laravel, MySQL/MariaDB, GPS, Kamera, Absensi, Biometrik, REST API
+Audit Mode  : ECO, penuh, 8/8 berkas dibaca
+Scope       : AUDIT SECURITY | level-1, level-2, authentication, authorization, api, database, gps, camera, attendance, privacy, laravel, server
+
+RISK SUMMARY
+Very Low    : 5
+Low         : 4
+Medium      : 17
+High        : 5
+Critical    : 1
+Not Tested  : 59 kontrol, 25 perlu tinjauan
+
+FINDINGS
+ID | Risk | File | Issue | Priority | Status
+-- risiko level 3-5
+DB-002 | Kritis 25 | public/login.php:3 | SQL Injection: input pengguna langsung di query | P0 | FAIL
+AUTH-004 | Tinggi 16 | public/login.php:5 | Kata sandi di-hash dengan fungsi cepat (MD5/SHA) | P1 | FAIL
+GPS-002 | Tinggi 16 | (proyek) | Tidak ditemukan validasi area di sisi server | P1 | NEEDS REVIEW
+GPS-005 | Tinggi 16 | app/Http/Controllers/AbsensiController.php:19 | Status di dalam area dipercaya dari klien | P1 | WARNING
+SEC-008 | Tinggi 16 | public/login.php:6 | XSS: input pengguna dicetak tanpa escaping | P1 | FAIL
+ATT-003 | Tinggi 15 | app/Http/Controllers/AbsensiController.php:25 | Identitas pegawai diambil dari permintaan | P1 | WARNING
+API-001 | Sedang 12 | routes/api.php:6 | Rute tulis API tanpa middleware autentikasi | P2 | NEEDS REVIEW
+ATT-004 | Sedang 12 | app/Http/Controllers/AbsensiController.php:26 | Waktu absensi diambil dari klien | P2 | WARNING
+ATT-005 | Sedang 12 | app/Http/Controllers/AbsensiController.php:33 | Aksi persetujuan tanpa pemeriksaan atasan | P2 | NEEDS REVIEW
+AUTH-001 | Sedang 12 | app/Http/Controllers/AbsensiController.php:35 (+1 lokasi: AUTH-002) | Data diambil dari ID tanpa pemeriksaan kepemilikan | P2 | NEEDS REVIEW
+AUTH-003 | Sedang 12 | public/login.php:3 | ID dari URL dipakai tanpa pemeriksaan sesi | P2 | NEEDS REVIEW
+CAM-003 | Sedang 12 | app/Http/Controllers/AbsensiController.php:23 | Rekaman disimpan di penyimpanan publik | P2 | WARNING
+CAM-004 | Sedang 12 | resources/views/absen.blade.php:2 | Foto atau video dapat dipilih dari galeri | P2 | NEEDS REVIEW
+DB-001 | Sedang 12 | public/login.php:2 | Koneksi basis data memakai root tanpa kata sandi | P2 | WARNING
+PRIV-003 | Sedang 12 | database/migrations/2026_01_01_000000_create_absensi_table.php:15 | Kolom biometrik kemungkinan tanpa enkripsi | P2 | NEEDS REVIEW
+... 15 jenis temuan lain berisiko lebih rendah ada di .audit/findings.json (SECURITY REPORT)
+
+RECOMMENDATIONS
+1. Gunakan prepared statement dengan parameter terikat. (DB-002)
+2. Gunakan password_hash() atau Hash::make(). (AUTH-004)
+3. Tambahkan pemeriksaan point-in-polygon di server. (GPS-002)
+
+STATUS
+Audit Partial | cakupan kontrol 15% | sumber: analisis statis lokal, belum diverifikasi kecuali berstatus VERIFIED
+Panduan verifikasi: modules/api-security.md, modules/attendance-security.md, modules/authentication.md, modules/authorization.md, modules/camera-security.md, modules/database-security.md, modules/gps-security.md, modules/level-1.md, modules/level-2.md, modules/privacy-security.md

@@ -1,0 +1,123 @@
+[
+ {
+  "id": "ATT-CLIENT-TIME",
+  "control": "C-ATT-02",
+  "module": "attendance",
+  "level": 2,
+  "title": "Waktu absensi diambil dari klien",
+  "likelihood": 3,
+  "impact": 4,
+  "confidence": "medium",
+  "pattern": "(\\$request->(input\\(\\s*['\\\"])?|\\$_(POST|GET|REQUEST)\\[['\\\"]|request\\.(json|form)(\\.get\\(|\\[)['\\\"]|req\\.body\\.)(jam\\w*|waktu\\w*|check_?(in|out)\\w*|clock_?(in|out)\\w*|timestamp|captured_at|recorded_at)\\b",
+  "cwe": "CWE-345",
+  "owasp": "A06:2025",
+  "description": "Jam perangkat dapat diubah pengguna.",
+  "effect": "Keterlambatan dapat disembunyikan dengan memundurkan jam perangkat.",
+  "recommendation": "Gunakan waktu server; waktu klien hanya sebagai pembanding.",
+  "fix": "server-time",
+  "ext": [
+   "php",
+   "py",
+   "js",
+   "ts",
+   "mjs",
+   "cjs"
+  ],
+  "tech": [
+   "attendance"
+  ],
+  "flags": "i"
+ },
+ {
+  "id": "ATT-ID-REQUEST",
+  "control": "C-ATT-01",
+  "module": "attendance",
+  "level": 2,
+  "title": "Identitas pegawai diambil dari permintaan",
+  "likelihood": 3,
+  "impact": 5,
+  "confidence": "medium",
+  "pattern": "['\\\"](pegawai_id|employee_id|user_id|karyawan_id|id_pegawai|nip)['\\\"]\\s*=>\\s*(\\$request->|\\$_(POST|GET|REQUEST))|\\$(pegawai_id|employee_id|user_id|karyawan_id|id_pegawai|nip)\\s*=\\s*\\$_(POST|GET|REQUEST)",
+  "cwe": "CWE-639",
+  "owasp": "A01:2025",
+  "description": "ID pegawai berasal dari klien. Pada form admin ini wajar, pada absensi mandiri tidak.",
+  "effect": "Pegawai dapat mengabsenkan orang lain.",
+  "recommendation": "Ambil ID dari sesi atau token, misalnya auth()->id().",
+  "fix": "authorize",
+  "ext": [
+   "php"
+  ],
+  "tech": [
+   "attendance"
+  ],
+  "unless": "(required|exists:)"
+ },
+ {
+  "id": "ATT-APPROVE",
+  "control": "C-ATT-08",
+  "module": "attendance",
+  "level": 2,
+  "title": "Aksi persetujuan tanpa pemeriksaan atasan",
+  "likelihood": 3,
+  "impact": 4,
+  "confidence": "low",
+  "pattern": "function\\s+(approve|setujui|reject|tolak|persetujuan)\\w*\\s*\\(",
+  "cwe": "CWE-862",
+  "owasp": "A01:2025",
+  "description": "Tidak terlihat pemeriksaan role atau hubungan atasan di dekat fungsi ini.",
+  "effect": "Pegawai dapat menyetujui pengajuannya sendiri.",
+  "recommendation": "Periksa hubungan atasan-bawahan lewat Policy.",
+  "fix": "authorize",
+  "ext": [
+   "php"
+  ],
+  "tech": [
+   "attendance"
+  ],
+  "unless_near": "authorize|Gate::|->can\\(|role|policy|atasan_id|supervisor_id|abort_",
+  "near": 15,
+  "flags": "i"
+ },
+ {
+  "id": "ATT-NO-DEDUP",
+  "control": "C-ATT-04",
+  "module": "attendance",
+  "level": 2,
+  "title": "Tidak ditemukan pencegahan absensi ganda",
+  "likelihood": 3,
+  "impact": 3,
+  "confidence": "low",
+  "cwe": "CWE-837",
+  "owasp": "A06:2025",
+  "description": "Tidak ada unique index, firstOrCreate, atau pemeriksaan tanggal.",
+  "effect": "Satu pegawai dapat memiliki beberapa catatan pada hari yang sama.",
+  "recommendation": "Tambahkan unique index (pegawai, tanggal, jenis) pada basis data.",
+  "fix": "unique-index",
+  "type": "absent",
+  "tech": [
+   "attendance"
+  ],
+  "evidence": "dedup"
+ },
+ {
+  "id": "ATT-NO-AUDIT",
+  "control": "C-ATT-09",
+  "module": "attendance",
+  "level": 2,
+  "title": "Tidak ditemukan audit trail perubahan absensi",
+  "likelihood": 3,
+  "impact": 3,
+  "confidence": "low",
+  "cwe": "CWE-778",
+  "owasp": "A09:2025",
+  "description": "Tidak ada pencatatan siapa mengubah data kehadiran.",
+  "effect": "Manipulasi data tidak dapat ditelusuri.",
+  "recommendation": "Catat pelaku, waktu, nilai lama, dan nilai baru pada setiap perubahan.",
+  "fix": "audit-trail",
+  "type": "absent",
+  "tech": [
+   "attendance"
+  ],
+  "evidence": "audit_trail"
+ }
+]

@@ -1,0 +1,33 @@
+name: tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  unit:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.9", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -t . -v
+      - name: Pasang di Windows PowerShell
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force uji-pasang | Out-Null
+          .\scripts\install.ps1 -Target claude -Project uji-pasang -Yes
+          python uji-pasang\.claude\skills\ai-security-audit-skill\scripts\audit.py AUDIT SECURITY --path examples\laravel
+      - name: Pasang di Linux
+        if: runner.os == 'Linux'
+        run: |
+          mkdir uji-pasang
+          sh scripts/install.sh claude --project uji-pasang --yes
+          python uji-pasang/.claude/skills/ai-security-audit-skill/scripts/audit.py AUDIT SECURITY --path examples/laravel

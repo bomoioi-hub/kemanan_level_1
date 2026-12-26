@@ -1,0 +1,302 @@
+[
+ {
+  "id": "CFG-DEBUG-PROD",
+  "control": "C1-10",
+  "module": "level-1",
+  "level": 1,
+  "title": "Mode debug aktif pada lingkungan produksi",
+  "likelihood": 4,
+  "impact": 4,
+  "confidence": "high",
+  "pattern": "^\\s*APP_DEBUG\\s*=\\s*[\\\"']?(true|1)\\b",
+  "cwe": "CWE-489",
+  "owasp": "A02:2025",
+  "description": "APP_DEBUG bernilai true sementara APP_ENV=production.",
+  "effect": "Halaman galat membuka stack trace, query, dan nilai konfigurasi kepada pengunjung.",
+  "recommendation": "Setel APP_DEBUG=false di produksi, lalu jalankan php artisan config:clear.",
+  "fix": "debug-off",
+  "files": [
+   ".env",
+   ".env.*"
+  ],
+  "skip_files": [
+   "*.example",
+   "*.sample"
+  ],
+  "if_file": "^\\s*APP_ENV\\s*=\\s*[\\\"']?prod",
+  "flags": "i"
+ },
+ {
+  "id": "CFG-DEBUG-LOCAL",
+  "control": "C1-10",
+  "module": "level-1",
+  "level": 1,
+  "title": "Mode debug aktif (lingkungan non-produksi)",
+  "likelihood": 2,
+  "impact": 3,
+  "confidence": "medium",
+  "pattern": "^\\s*APP_DEBUG\\s*=\\s*[\\\"']?(true|1)\\b",
+  "cwe": "CWE-489",
+  "owasp": "A02:2025",
+  "description": "APP_DEBUG=true wajar saat pengembangan, tetapi berisiko bila berkas ini ikut ke server.",
+  "effect": "Detail teknis terbuka bila konfigurasi pengembangan dipakai di server.",
+  "recommendation": "Pastikan server memakai berkas .env tersendiri dengan APP_DEBUG=false.",
+  "fix": "debug-off",
+  "files": [
+   ".env",
+   ".env.*"
+  ],
+  "skip_files": [
+   "*.example",
+   "*.sample"
+  ],
+  "unless_file": "^\\s*APP_ENV\\s*=\\s*[\\\"']?prod",
+  "flags": "i"
+ },
+ {
+  "id": "PY-DEBUG",
+  "control": "C1-10",
+  "module": "level-1",
+  "level": 1,
+  "title": "Mode debug Python aktif",
+  "likelihood": 3,
+  "impact": 4,
+  "confidence": "medium",
+  "pattern": "^\\s*DEBUG\\s*=\\s*True\\b|\\.run\\(.*debug\\s*=\\s*True",
+  "cwe": "CWE-489",
+  "owasp": "A02:2025",
+  "description": "DEBUG=True pada Django atau debug=True pada Flask.",
+  "effect": "Traceback interaktif Werkzeug dapat membuka eksekusi kode bila terjangkau dari luar.",
+  "recommendation": "Ambil nilai debug dari variabel lingkungan dengan bawaan False.",
+  "fix": "debug-off",
+  "ext": [
+   "py"
+  ]
+ },
+ {
+  "id": "PHP-DISPLAY-ERRORS",
+  "control": "C1-09",
+  "module": "level-1",
+  "level": 1,
+  "title": "Galat PHP ditampilkan ke pengguna",
+  "likelihood": 3,
+  "impact": 2,
+  "confidence": "medium",
+  "pattern": "ini_set\\(\\s*['\\\"]display_errors['\\\"]\\s*,\\s*['\\\"]?(1|on|true)|^\\s*display_errors\\s*=\\s*(On|1)\\b",
+  "cwe": "CWE-209",
+  "owasp": "A10:2025",
+  "description": "display_errors aktif.",
+  "effect": "Path server, query, dan struktur kode dapat terbaca pengunjung.",
+  "recommendation": "Matikan display_errors dan aktifkan log_errors.",
+  "fix": "error-generic",
+  "ext": [
+   "php",
+   "ini"
+  ],
+  "files": [
+   ".htaccess"
+  ],
+  "flags": "i"
+ },
+ {
+  "id": "ERR-DETAIL",
+  "control": "C1-09",
+  "module": "level-1",
+  "level": 1,
+  "title": "Pesan galat internal dikirim ke klien",
+  "likelihood": 3,
+  "impact": 2,
+  "confidence": "medium",
+  "pattern": "\\b(echo|die|exit|print)\\b.*(getMessage\\(\\)|getTraceAsString|mysqli_error|mysqli_connect_error|errorInfo)|response\\(\\).*getMessage\\(\\)|res\\.(status\\(\\d+\\)\\.)?(send|json)\\(.*err(or)?\\.(stack|message)|return.*(traceback\\.format_exc|str\\(e(xc)?\\))",
+  "cwe": "CWE-209",
+  "owasp": "A10:2025",
+  "description": "Pesan pengecualian diteruskan apa adanya ke respons.",
+  "effect": "Struktur basis data atau path internal terbuka dan memudahkan serangan lanjutan.",
+  "recommendation": "Catat detail di log server, kirim pesan umum ke klien.",
+  "fix": "error-generic",
+  "ext": [
+   "php",
+   "py",
+   "js",
+   "ts",
+   "mjs",
+   "cjs"
+  ]
+ },
+ {
+  "id": "PHP-PHPINFO",
+  "control": "C1-08",
+  "module": "level-1",
+  "level": 1,
+  "title": "phpinfo() dapat diakses",
+  "likelihood": 3,
+  "impact": 3,
+  "confidence": "high",
+  "pattern": "(?<![\\w>:$])phpinfo\\s*\\(",
+  "cwe": "CWE-200",
+  "owasp": "A02:2025",
+  "description": "Pemanggilan phpinfo() ditemukan.",
+  "effect": "Versi, modul, path, dan variabel lingkungan server terbuka.",
+  "recommendation": "Hapus berkas atau pemanggilan ini dari kode yang dirilis.",
+  "fix": "remove",
+  "ext": [
+   "php"
+  ]
+ },
+ {
+  "id": "COOKIE-FLAGS-OFF",
+  "control": "C1-12",
+  "module": "level-1",
+  "level": 1,
+  "title": "Atribut keamanan cookie dimatikan",
+  "likelihood": 3,
+  "impact": 3,
+  "confidence": "medium",
+  "pattern": "['\\\"]http_only['\\\"]\\s*=>\\s*false|['\\\"]secure['\\\"]\\s*=>\\s*false|SESSION_SECURE_COOKIE\\s*=\\s*false|SESSION_HTTP_ONLY\\s*=\\s*false|(SESSION|CSRF)_COOKIE_(SECURE|HTTPONLY)\\s*=\\s*False|httpOnly\\s*:\\s*false|session\\.cookie_httponly['\\\"]?\\s*[,=]\\s*['\\\"]?(0|off)",
+  "cwe": "CWE-614",
+  "owasp": "A02:2025",
+  "description": "Atribut Secure atau HttpOnly dinonaktifkan. Untuk HTTP lokal ini wajar, untuk server tidak.",
+  "effect": "Cookie sesi lebih mudah dicuri lewat jaringan atau skrip.",
+  "recommendation": "Aktifkan HttpOnly selalu, Secure pada HTTPS, dan SameSite=Lax atau Strict.",
+  "fix": "cookie-flags",
+  "ext": [
+   "php",
+   "py",
+   "js",
+   "ts",
+   "ini"
+  ],
+  "files": [
+   ".env*"
+  ],
+  "flags": "i"
+ },
+ {
+  "id": "PHP-SETCOOKIE",
+  "control": "C1-12",
+  "module": "level-1",
+  "level": 1,
+  "title": "setcookie() tanpa atribut keamanan",
+  "likelihood": 3,
+  "impact": 2,
+  "confidence": "medium",
+  "pattern": "(?<![\\w>:])setcookie\\s*\\(",
+  "cwe": "CWE-1004",
+  "owasp": "A02:2025",
+  "description": "Cookie dibuat tanpa HttpOnly pada baris yang sama atau berdekatan.",
+  "effect": "Cookie dapat dibaca JavaScript bila ada XSS.",
+  "recommendation": "Pakai bentuk array opsi: secure, httponly, samesite.",
+  "fix": "cookie-flags",
+  "ext": [
+   "php"
+  ],
+  "unless_near": "httponly|,\\s*true\\s*,\\s*true|time\\(\\)\\s*-",
+  "near": 6,
+  "flags": "i"
+ },
+ {
+  "id": "HDR-CSP",
+  "control": "C1-02",
+  "module": "level-1",
+  "level": 1,
+  "title": "Header Content-Security-Policy tidak ditemukan di kode",
+  "likelihood": 2,
+  "impact": 2,
+  "confidence": "low",
+  "cwe": "CWE-693",
+  "owasp": "A02:2025",
+  "description": "Header mungkin dipasang di server web. Pastikan lewat SECURITY DYNAMIC pada target yang diizinkan.",
+  "effect": "Lapisan pertahanan terhadap XSS berkurang.",
+  "recommendation": "Tetapkan Content-Security-Policy pada middleware atau server web.",
+  "fix": "headers",
+  "type": "absent",
+  "tech": [
+   "web"
+  ],
+  "evidence": "csp"
+ },
+ {
+  "id": "HDR-XCTO",
+  "control": "C1-03",
+  "module": "level-1",
+  "level": 1,
+  "title": "Header X-Content-Type-Options tidak ditemukan di kode",
+  "likelihood": 2,
+  "impact": 2,
+  "confidence": "low",
+  "cwe": "CWE-693",
+  "owasp": "A02:2025",
+  "description": "Header mungkin dipasang di server web. Pastikan lewat SECURITY DYNAMIC pada target yang diizinkan.",
+  "effect": "Peramban dapat menebak jenis berkas secara keliru.",
+  "recommendation": "Tetapkan X-Content-Type-Options pada middleware atau server web.",
+  "fix": "headers",
+  "type": "absent",
+  "tech": [
+   "web"
+  ],
+  "evidence": "xcto"
+ },
+ {
+  "id": "HDR-REFERRER",
+  "control": "C1-04",
+  "module": "level-1",
+  "level": 1,
+  "title": "Header Referrer-Policy tidak ditemukan di kode",
+  "likelihood": 2,
+  "impact": 1,
+  "confidence": "low",
+  "cwe": "CWE-200",
+  "owasp": "A02:2025",
+  "description": "Header mungkin dipasang di server web. Pastikan lewat SECURITY DYNAMIC pada target yang diizinkan.",
+  "effect": "URL internal dapat terkirim ke situs lain.",
+  "recommendation": "Tetapkan Referrer-Policy pada middleware atau server web.",
+  "fix": "headers",
+  "type": "absent",
+  "tech": [
+   "web"
+  ],
+  "evidence": "referrer"
+ },
+ {
+  "id": "HDR-PERMISSIONS",
+  "control": "C1-05",
+  "module": "level-1",
+  "level": 1,
+  "title": "Header Permissions-Policy tidak ditemukan di kode",
+  "likelihood": 2,
+  "impact": 2,
+  "confidence": "low",
+  "cwe": "CWE-693",
+  "owasp": "A02:2025",
+  "description": "Header mungkin dipasang di server web. Pastikan lewat SECURITY DYNAMIC pada target yang diizinkan.",
+  "effect": "Akses kamera dan lokasi tidak dibatasi pada asal sendiri.",
+  "recommendation": "Tetapkan Permissions-Policy pada middleware atau server web.",
+  "fix": "headers",
+  "type": "absent",
+  "tech": [
+   "web"
+  ],
+  "evidence": "permissions"
+ },
+ {
+  "id": "HDR-FRAME",
+  "control": "C1-01",
+  "module": "level-1",
+  "level": 1,
+  "title": "Header X-Frame-Options / frame-ancestors tidak ditemukan di kode",
+  "likelihood": 2,
+  "impact": 2,
+  "confidence": "low",
+  "cwe": "CWE-1021",
+  "owasp": "A02:2025",
+  "description": "Header mungkin dipasang di server web. Pastikan lewat SECURITY DYNAMIC pada target yang diizinkan.",
+  "effect": "Halaman dapat dibingkai untuk clickjacking.",
+  "recommendation": "Tetapkan X-Frame-Options / frame-ancestors pada middleware atau server web.",
+  "fix": "headers",
+  "type": "absent",
+  "tech": [
+   "web"
+  ],
+  "evidence": "frame"
+ }
+]

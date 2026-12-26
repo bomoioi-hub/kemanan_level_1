@@ -1,0 +1,121 @@
+[
+ {
+  "id": "GPS-CLIENT-FLAG",
+  "control": "C-GPS-03",
+  "module": "gps",
+  "level": 2,
+  "title": "Status di dalam area dipercaya dari klien",
+  "likelihood": 4,
+  "impact": 4,
+  "confidence": "medium",
+  "pattern": "(\\$request->(input\\(\\s*['\\\"]|boolean\\(\\s*['\\\"])?|\\$_(POST|GET|REQUEST)\\[['\\\"]|request\\.(json|form|data)(\\.get\\(|\\[)['\\\"]|req\\.body\\.)(is_?(inside|within|valid)\\w*|in_?(radius|area|polygon|zone)|dalam_\\w+|jarak|distance)\\b",
+  "cwe": "CWE-602",
+  "owasp": "A06:2025",
+  "description": "Server menerima jarak atau status area hasil hitungan klien.",
+  "effect": "Pegawai dapat memalsukan lokasi dengan mengubah permintaan.",
+  "recommendation": "Hitung ulang polygon atau jarak di server dari koordinat mentah.",
+  "fix": "gps-server",
+  "ext": [
+   "php",
+   "py",
+   "js",
+   "ts",
+   "mjs",
+   "cjs"
+  ],
+  "flags": "i"
+ },
+ {
+  "id": "GPS-NO-RANGE",
+  "control": "C-GPS-01",
+  "module": "gps",
+  "level": 2,
+  "title": "Validasi koordinat tanpa batas rentang",
+  "likelihood": 3,
+  "impact": 2,
+  "confidence": "high",
+  "pattern": "['\\\"](lat|latitude|lng|long|longitude|lon)['\\\"]\\s*=>\\s*.*(required|numeric|nullable)",
+  "cwe": "CWE-20",
+  "owasp": "A06:2025",
+  "description": "Aturan validasi tidak membatasi lintang -90..90 dan bujur -180..180.",
+  "effect": "Koordinat mustahil tersimpan dan merusak perhitungan jarak.",
+  "recommendation": "Tambahkan between:-90,90 dan between:-180,180.",
+  "fix": "gps-range",
+  "ext": [
+   "php"
+  ],
+  "unless": "between|min:|max:"
+ },
+ {
+  "id": "GPS-NO-SERVER-CHECK",
+  "control": "C-GPS-03",
+  "module": "gps",
+  "level": 2,
+  "title": "Tidak ditemukan validasi area di sisi server",
+  "likelihood": 4,
+  "impact": 4,
+  "confidence": "low",
+  "cwe": "CWE-602",
+  "owasp": "A06:2025",
+  "description": "Tidak ada perhitungan polygon, radius, atau fungsi spasial pada kode server.",
+  "effect": "Absensi dari luar lokasi dapat diterima.",
+  "recommendation": "Tambahkan pemeriksaan point-in-polygon di server.",
+  "fix": "gps-server",
+  "type": "absent",
+  "tech_all": [
+   "gps",
+   "attendance"
+  ],
+  "evidence": "geo_server"
+ },
+ {
+  "id": "GPS-NO-ACCURACY",
+  "control": "C-GPS-04",
+  "module": "gps",
+  "level": 2,
+  "title": "Akurasi GPS tidak diperiksa di server",
+  "likelihood": 3,
+  "impact": 3,
+  "confidence": "low",
+  "cwe": "CWE-345",
+  "owasp": "A06:2025",
+  "description": "Nilai accuracy tidak ditemukan pada kode server.",
+  "effect": "Lokasi berakurasi buruk atau tiruan diterima tanpa peringatan.",
+  "recommendation": "Simpan accuracy, tolak atau tandai bila melewati ambang.",
+  "fix": "gps-server",
+  "type": "absent",
+  "tech_all": [
+   "gps",
+   "attendance"
+  ],
+  "evidence": "gps_accuracy"
+ },
+ {
+  "id": "GPS-IN-URL",
+  "control": "C-GPS-07",
+  "module": "gps",
+  "level": 2,
+  "title": "Koordinat dikirim melalui URL",
+  "likelihood": 2,
+  "impact": 3,
+  "confidence": "low",
+  "pattern": "(fetch|axios\\.get|\\$\\.get|\\$\\.ajax|location\\.href|window\\.open)\\s*\\(?.*[?&](lat|latitude)=",
+  "cwe": "CWE-598",
+  "owasp": "A04:2025",
+  "description": "Koordinat pada query string tercatat di log server dan riwayat peramban.",
+  "effect": "Jejak lokasi pegawai bocor lewat log.",
+  "recommendation": "Kirim koordinat melalui badan permintaan POST.",
+  "fix": "gps-post",
+  "ext": [
+   "js",
+   "jsx",
+   "ts",
+   "tsx",
+   "vue",
+   "mjs",
+   "cjs",
+   "php",
+   "html"
+  ]
+ }
+]
